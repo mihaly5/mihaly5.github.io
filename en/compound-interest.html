@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Compound Interest Calculator – Savings Growth with Chart</title>
+    <meta name="description" content="Compound interest calculator with a growth chart: initial deposit, monthly contributions, payments at the start or end of the month, partial years. Free, no sign-up.">
+    <link rel="stylesheet" href="../style.css">
+    <link rel="canonical" href="https://mihaly5.github.io/en/compound-interest.html">
+    <link rel="alternate" hreflang="hu" href="https://mihaly5.github.io/kamatos.html">
+    <link rel="alternate" hreflang="en" href="https://mihaly5.github.io/en/compound-interest.html">
+    <link rel="alternate" hreflang="de" href="https://mihaly5.github.io/de/zinseszinsrechner.html">
+    <link rel="alternate" hreflang="es" href="https://mihaly5.github.io/es/interes-compuesto.html">
+    <link rel="alternate" hreflang="x-default" href="https://mihaly5.github.io/en/compound-interest.html">
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
+</head>
+<body>
+
+    <nav>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="compound-interest.html" class="active">Compound Interest</a></li>
+            <li><a href="loan-calculator.html">Loan Calculator</a></li>
+            <li><a href="black-scholes.html">Black-Scholes</a></li>
+        </ul>
+        <div class="lang-switch"><a href="../kamatos.html" hreflang="hu" lang="hu" title="Magyar">HU</a> <a href="compound-interest.html" hreflang="en" lang="en" title="English" class="current" aria-current="page">EN</a> <a href="../de/zinseszinsrechner.html" hreflang="de" lang="de" title="Deutsch">DE</a> <a href="../es/interes-compuesto.html" hreflang="es" lang="es" title="Español">ES</a></div>
+    </nav>
+
+    <div class="container">
+        <h1>Compound Interest Calculator</h1>
+        <p class="subtitle">Plan your financial future with professional tools.</p>
+
+        <label for="currency">Currency:</label>
+        <select id="currency">
+            <option value="USD">$ (USD)</option>
+            <option value="EUR">€ (EUR)</option>
+            <option value="GBP">£ (GBP)</option>
+            <option value="HUF">Ft (HUF)</option>
+        </select>
+
+        <label for="principal">Initial deposit (<span class="cur">$</span>):</label>
+        <input type="text" inputmode="numeric" id="principal" placeholder="e.g. 10 000" oninput="formatNumberInput(this)">
+
+        <label for="monthly">Monthly contribution (<span class="cur">$</span>):</label>
+        <input type="text" inputmode="numeric" id="monthly" placeholder="e.g. 200" oninput="formatNumberInput(this)">
+
+        <label for="rate">Annual nominal interest rate (%):</label>
+        <div class="hint">(compounded monthly)</div>
+        <input type="number" id="rate" placeholder="e.g. 7" min="0" step="any">
+
+        <label for="years">Time horizon (years):</label>
+        <input type="number" id="years" placeholder="e.g. 10" min="0.1" step="any">
+
+        <div class="checkbox-container">
+            <input type="checkbox" id="beginning">
+            <label for="beginning" style="margin:0; cursor:pointer;">Contributions are made at the <strong>start</strong> of each month</label>
+        </div>
+
+        <button class="calc-btn" onclick="calculateInterest()">Calculate &amp; Show Chart</button>
+
+        <div class="result" id="result" style="display:none;">
+            <div class="result-final">
+                Expected final balance:<br>
+                <span id="final-amount" class="final-amount"></span>
+                <p class="result-note">*Nominal values, not adjusted for inflation.</p>
+            </div>
+            <div class="summary-grid">
+                <div class="summary-item">
+                    <small>Your contributions</small><br>
+                    <span id="total-invested" class="summary-value highlight-blue"></span>
+                </div>
+                <div class="summary-item">
+                    <small>Interest earned</small><br>
+                    <span id="total-interest" class="summary-value highlight"></span>
+                </div>
+            </div>
+        </div>
+
+        <div class="chart-container" id="chart-wrapper" style="display:none;">
+            <canvas id="growthChart"></canvas>
+        </div>
+
+        <div class="explanation-box">
+            <h3>The math behind it</h3>
+            <p>The chart and the calculation take into account when you pay in and the effect of compounding.</p>
+
+            <h4>Formula used:</h4>
+            <p style="font-size: 1.1em; overflow-x: auto;">
+                \[
+                FV = P\left(1+\frac{r}{n}\right)^{nt} + M \frac{\left(1+\frac{r}{n}\right)^{nt}-1}{\frac{r}{n}} \times \left(1+T_{type} \cdot \frac{r}{n}\right)
+                \]
+            </p>
+
+            <h4>Where:</h4>
+            <ul>
+                <li>\(FV\): Future value (final balance).</li>
+                <li>\(P\): Initial deposit (principal).</li>
+                <li>\(M\): Monthly contribution.</li>
+                <li>\(r\): Annual nominal interest rate as a decimal (e.g. 0.07).</li>
+                <li>\(n\): Compounding periods per year (monthly = 12).</li>
+                <li>\(t\): Number of years.</li>
+                <li>\(T_{type}\): Payment timing. It is <strong>1</strong> if you pay at the start of the month (annuity due) and <strong>0</strong> if you pay at the end (ordinary annuity).</li>
+            </ul>
+
+            <p style="font-size:0.9em; margin-top:10px;"><i>Note: When contributions are made at the start of the month, the annuity part gets an extra \((1+r/n)\) factor, because each payment earns interest for one more month.</i></p>
+
+            <hr style="border-color: #334155; margin: 20px 0;">
+
+            <h3>Why waiting is so expensive</h3>
+            <p>Many people think that starting 10 years later will leave them with only “a bit” less money. That is a mistake.</p>
+            <p><strong>Example:</strong> If you start investing $100 a month at age 20 (monthly contributions, 8% nominal annual return), you will have about <strong>$349,000</strong> by age 60.</p>
+            <p>If you wait 10 years and start the same plan at 30, you will have only about <strong>$149,000</strong> at 60.</p>
+            <p>A 10-year delay did not cut your money by 25% – it cut it by <strong>more than half!</strong> Compounding really takes off in the final years, and by starting late you lose exactly those most productive years.</p>
+        </div>
+    </div>
+
+    <div class="container seo-content">
+        <h2>Money Basics: The Power of Compound Interest</h2>
+
+        <h3>What is compound interest?</h3>
+        <p>With compound interest you earn interest not only on the money you paid in (the principal) but also on the interest you have already earned. This creates a snowball effect: the larger your balance grows, the faster it produces new money.</p>
+
+        <h3>Nominal vs. real interest rate</h3>
+        <p>This calculator works with <strong>nominal</strong> values: it shows the future amount of money as a number. Because of inflation, however, $10,000 in 10 or 20 years will buy less than it does today. If your savings earn 7% while inflation is 5%, your <strong>real</strong> return (the actual growth in purchasing power) is only about 2%.</p>
+
+        <h3>When should you start saving?</h3>
+        <p>The answer is simple: <strong>yesterday</strong>. The second-best time is <strong>today</strong>. The most important factor in compounding is not the interest rate but <strong>time</strong>. Saving $100 a month from age 25 can be worth more at 65 than saving $500 a month from age 45: at an 8% nominal annual return that is about $349,000 versus $295,000 – even though the early starter pays in only $48,000 in total and the late starter $120,000. (Below a return of roughly 7% this advantage disappears, but the early starter still gets back a much larger multiple of what they paid in.) The longer the time horizon, the steeper the curve.</p>
+
+        <h3>Common investing mistakes</h3>
+        <ul>
+            <li><strong>Starting too late:</strong> Many people wait for “real money”, yet even small amounts are worth starting with.</li>
+            <li><strong>Ignoring costs:</strong> Account fees and fund management charges reduce your return every single year.</li>
+            <li><strong>Emotional decisions:</strong> When markets fall, many investors sell – exactly when they should stay invested.</li>
+        </ul>
+    
+        <h3>Discrete vs. continuous compounding &amp; the Fisher equation</h3>
+        <p>As the compounding frequency \(n\) increases (annual \(\to\) monthly \(\to\) daily \(\to \infty\)), the growth factor converges to the continuous exponential limit used in quantitative finance:</p>
+        <div class="formula">
+            \[ \lim_{n \to \infty} \left(1 + \frac{r}{n}\right)^{nt} = e^{rt} \]
+        </div>
+        <p>In practice, moving from annual to monthly compounding makes a noticeable difference, whereas moving from monthly to continuous compounding is much smaller (at \(r = 8\%\), annual is \(8.00\%\), monthly is \(8.30\%\) effective, and continuous is \(8.33\%\)).</p>
+        <p>To adjust nominal returns accurately for inflation \(\pi\), use the exact <strong>Fisher equation</strong> rather than simple subtraction \(r_{\text{nom}} - \pi\):</p>
+        <div class="formula">
+            \[ r_{\text{real}} = \frac{1 + r_{\text{nom}}}{1 + \pi} - 1 \]
+        </div>
+        <p>At low inflation the approximation \(r_{\text{nom}} - \pi\) is close, but during high-inflation periods (e.g., \(r_{\text{nom}} = 12\%\), \(\pi = 10\%\)) the true real return is \(1.82\%\), not \(2.00\%\)—a gap that compounds significantly over long horizons.</p>
+
+    </div>
+
+    <footer>
+        <p>&copy; 2025–2026 All rights reserved. | <a href="index.html">Home</a> | <a href="about.html">About</a> | <a href="privacy.html">Privacy Policy</a></p>
+        <p style="font-size:0.8em;">Calculations are for educational and informational purposes only and are not financial advice.</p>
+    </footer>
+
+    <script>
+        window.PAGE_CONFIG = {"locale": "en-US", "currency": "USD", "t": {"errAmounts": "Please enter an initial amount or a monthly contribution.", "errRate": "Please enter a valid interest rate (0 or a positive number).", "errYears": "The number of years must be positive.", "errMonth": "The time horizon must be at least 1 month.", "start": "Start", "yearN": "Year {n}", "yearsFrac": "{n} years", "titleStart": "initial balance", "titleYearEnd": "end of year", "titlePeriodEnd": "end of period", "dsTotal": "Total balance", "dsInvested": "Your contributions"}};
+    </script>
+    <script src="../js/calculators.js"></script>
+
+</body>
+</html>

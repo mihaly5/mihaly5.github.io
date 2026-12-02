@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>How to Compare Loan Offers: APR, Points and Fees – Worked Example</title>
+    <meta name="description" content="Why the interest rate alone can mislead, how APR works in the US versus the UK and EU, when paying points pays off, and a checklist for comparing mortgage and loan offers.">
+    <link rel="stylesheet" href="../style.css">
+    <link rel="canonical" href="https://mihaly5.github.io/en/compare-loan-offers.html">
+    <link rel="alternate" hreflang="hu" href="https://mihaly5.github.io/hitelajanlatok-osszehasonlitasa.html">
+    <link rel="alternate" hreflang="en" href="https://mihaly5.github.io/en/compare-loan-offers.html">
+    <link rel="alternate" hreflang="de" href="https://mihaly5.github.io/de/kreditangebote-vergleichen.html">
+    <link rel="alternate" hreflang="es" href="https://mihaly5.github.io/es/comparar-prestamos.html">
+    <link rel="alternate" hreflang="x-default" href="https://mihaly5.github.io/en/compare-loan-offers.html">
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+    <nav>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="compound-interest.html">Compound Interest</a></li>
+            <li><a href="loan-calculator.html">Loan Calculator</a></li>
+            <li><a href="black-scholes.html">Black-Scholes</a></li>
+        </ul>
+        <div class="lang-switch"><a href="../hitelajanlatok-osszehasonlitasa.html" hreflang="hu" lang="hu" title="Magyar">HU</a> <a href="compare-loan-offers.html" hreflang="en" lang="en" title="English" class="current" aria-current="page">EN</a> <a href="../de/kreditangebote-vergleichen.html" hreflang="de" lang="de" title="Deutsch">DE</a> <a href="../es/comparar-prestamos.html" hreflang="es" lang="es" title="Español">ES</a></div>
+    </nav>
+
+    <div class="container seo-content">
+        <h1>How to compare loan offers: APR, points and fees</h1>
+        <p><em>Last reviewed: 2 December 2026</em></p>
+
+        <p>Two offers with almost the same interest rate can cost very different amounts. Upfront fees, “points”, mandatory insurance and the time you actually keep the loan all change the real price. This guide shows how to compare offers properly, with a fully worked example.</p>
+
+        <h2>Interest rate vs. APR</h2>
+        <p>The <strong>interest rate</strong> sets your monthly payment. The <strong>APR</strong> (annual percentage rate) also includes required fees, so it is the better number for comparing offers. But be careful – APR is not calculated the same way everywhere:</p>
+        <ul>
+            <li><strong>United States:</strong> the APR is the monthly rate × 12 (a nominal rate), including certain fees such as points and origination charges.</li>
+            <li><strong>UK and EU:</strong> the APR (APRC) is an <em>effective</em> annual rate, so monthly compounding is built in. A 6.5% loan with no fees has a US APR of 6.50% but an EU-style APRC of about 6.70%.</li>
+        </ul>
+        <p>Only compare APRs calculated the same way. In formula form, the APR is the rate \(i\) at which the payments \(P_k\), discounted, equal the amount you actually receive (loan \(L\) minus upfront fees \(F\)):</p>
+        <div class="formula">
+            \[ L - F = \sum_{k=1}^{n} \frac{P_k}{(1+i)^{k}}, \qquad \text{APR}_{\text{US}} = 12\,i, \qquad \text{APRC}_{\text{EU}} = (1+i)^{12} - 1 \]
+        </div>
+
+        <h2>Worked example: should you pay points?</h2>
+        <p>Two offers for a $300,000, 30-year fixed mortgage:</p>
+        <div class="table-scroll">
+        <table class="data-table">
+            <thead><tr><th></th><th>Offer A</th><th>Offer B</th></tr></thead>
+            <tbody>
+                <tr><td>Interest rate</td><td>6.25%</td><td>6.625%</td></tr>
+                <tr><td>Points and fees paid upfront</td><td>$6,000</td><td>$0</td></tr>
+                <tr><td>Monthly payment</td><td>$1,847.15</td><td>$1,920.93</td></tr>
+                <tr><td>APR (US method)</td><td>6.44%</td><td>6.625%</td></tr>
+                <tr><td>Total interest + fees over 30 years</td><td>$370,975</td><td>$391,536</td></tr>
+            </tbody>
+        </table>
+        </div>
+        <p>Offer A has the lower APR and saves $73.78 a month – but you pay $6,000 on day one. Whether that pays off depends on how long you keep the loan:</p>
+        <ul>
+            <li><strong>Sell or refinance after 3 years:</strong> offer A costs $2,614 more.</li>
+            <li><strong>After about 5.3 years</strong> (64 months), offer A becomes cheaper – counting both the lower payments and the faster-falling balance.</li>
+            <li><strong>After 10 years:</strong> offer A has saved $5,261.</li>
+        </ul>
+        <p>The lesson: the APR assumes you keep the loan for the full term. If you expect to move or refinance within about five years, paying points rarely pays off.</p>
+
+        <h2>What to compare besides the rate</h2>
+        <ul>
+            <li><strong>Rate type and fixed period:</strong> compare offers with the same type of rate – a 5-year fixed rate is not comparable with a 30-year fixed rate.</li>
+            <li><strong>Upfront costs:</strong> points, origination or arrangement fees, valuation and broker fees.</li>
+            <li><strong>Mandatory extras:</strong> required insurance (in the US, mortgage insurance usually applies when the down payment is below 20%) or accounts you must open.</li>
+            <li><strong>Prepayment rules:</strong> penalties and how much you can repay early for free – see the <a href="extra-repayments.html">guide to extra repayments</a>.</li>
+            <li><strong>Your real time horizon:</strong> compare the total cost over the years you will realistically keep the loan, not just over the full term.</li>
+        </ul>
+
+        <h2>Use the official offer documents</h2>
+        <p>In the US, lenders must give you a standardized <strong>Loan Estimate</strong> within three business days of your application; in the UK and the EU, mortgage offers come with the <strong>ESIS</strong> (European Standardised Information Sheet). Both list the rate, the APR, the fees and the total amount you will repay, in the same layout for every lender – the easiest way to compare offers side by side.</p>
+
+        <div class="related-box">
+            <h3>Related</h3>
+            <ul>
+                <li><a href="loan-calculator.html">Loan calculator with amortization schedule</a></li>
+                <li><a href="extra-repayments.html">Extra mortgage repayments: are they worth it?</a></li>
+            </ul>
+        </div>
+
+        <h3>Sources</h3>
+        <ul>
+            <li><a href="https://www.ecfr.gov/current/title-12/chapter-X/part-1026/subpart-C/section-1026.22" target="_blank" rel="noopener">12 CFR § 1026.22 – Determination of annual percentage rate (US)</a></li>
+            <li><a href="https://eur-lex.europa.eu/eli/dir/2014/17/oj" target="_blank" rel="noopener">Directive 2014/17/EU (Mortgage Credit Directive), Annex I – APRC calculation and ESIS</a></li>
+        </ul>
+        <p style="font-size:0.9em;">All figures were calculated with a month-by-month simulation. This guide is for information only and is not financial advice.</p>
+    </div>
+
+    <footer>
+        <p>&copy; 2025–2026 All rights reserved. | <a href="index.html">Home</a> | <a href="about.html">About</a> | <a href="privacy.html">Privacy Policy</a></p>
+        <p style="font-size:0.8em;">Calculations are for educational and informational purposes only and are not financial advice.</p>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Über uns – Wer hinter dem Finanz-Modellierungsportal steht und wie wir rechnen</title>
+    <meta name="description" content="Wer das Finanz-Modellierungsportal betreibt, warum die Rechner kostenlos sind, welche Formeln sie verwenden, wie jedes Ergebnis getestet wird und wie Sie einen Fehler melden.">
+    <link rel="stylesheet" href="../style.css">
+    <link rel="canonical" href="https://mihaly5.github.io/de/ueber-uns.html">
+    <link rel="alternate" hreflang="hu" href="https://mihaly5.github.io/rolunk.html">
+    <link rel="alternate" hreflang="en" href="https://mihaly5.github.io/en/about.html">
+    <link rel="alternate" hreflang="de" href="https://mihaly5.github.io/de/ueber-uns.html">
+    <link rel="alternate" hreflang="es" href="https://mihaly5.github.io/es/acerca-de.html">
+    <link rel="alternate" hreflang="x-default" href="https://mihaly5.github.io/en/about.html">
+</head>
+<body>
+
+    <nav>
+        <ul>
+            <li><a href="index.html">Startseite</a></li>
+            <li><a href="zinseszinsrechner.html">Zinseszins</a></li>
+            <li><a href="kreditrechner.html">Kreditrechner</a></li>
+            <li><a href="black-scholes.html">Black-Scholes</a></li>
+        </ul>
+        <div class="lang-switch"><a href="../rolunk.html" hreflang="hu" lang="hu" title="Magyar">HU</a> <a href="../en/about.html" hreflang="en" lang="en" title="English">EN</a> <a href="ueber-uns.html" hreflang="de" lang="de" title="Deutsch" class="current" aria-current="page">DE</a> <a href="../es/acerca-de.html" hreflang="es" lang="es" title="Español">ES</a></div>
+    </nav>
+
+    <div class="container seo-content">
+        <h1>Über das Finanz-Modellierungsportal</h1>
+
+        <p>Das Finanz-Modellierungsportal ist eine kleine, unabhängige Website mit kostenlosen Finanzrechnern und praxisnahen Ratgebern in vier Sprachen: Deutsch, Englisch, Ungarisch und Spanisch. Sie wird von einem unabhängigen Entwickler aus Ungarn erstellt und gepflegt – mit einem Ziel: die echte Mathematik hinter alltäglichen Geldentscheidungen zu zeigen, ob Kredit, Sparen oder Optionen, ohne nach Ihrer E-Mail-Adresse zu fragen oder Ihnen ein Produkt zu verkaufen.</p>
+
+        <h2>Was Sie hier finden</h2>
+        <ul>
+            <li><strong><a href="kreditrechner.html">Kreditrechner</a></strong> – Monatsrate, Zinskosten und ein jährlicher Tilgungsplan.</li>
+            <li><strong><a href="zinseszinsrechner.html">Zinseszinsrechner</a></strong> – Vermögensaufbau mit monatlicher Sparrate, als Diagramm.</li>
+            <li><strong><a href="black-scholes.html">Black-Scholes-Optionsrechner</a></strong> – theoretische Call- und Put-Preise mit den Griechen.</li>
+            <li><strong>Ratgeber</strong> – <a href="sondertilgung.html">wann sich eine Sondertilgung lohnt</a> und <a href="kreditangebote-vergleichen.html">wie Sie Kreditangebote vergleichen</a>, jeweils mit durchgerechneten Beispielen.</li>
+        </ul>
+
+        <h2>Wie die Rechner arbeiten</h2>
+        <p>Alle Rechner verwenden etablierte, veröffentlichte Formeln, und jede Seite zeigt ihre Formel:</p>
+        <ul>
+            <li>Kredite werden als Annuitätendarlehen berechnet: gleichbleibende Monatsrate, monatliche Zinsen (Jahreszins ÷ 12).</li>
+            <li>Sparpläne werden monatlich verzinst, mit Einzahlung am Monatsanfang oder -ende.</li>
+            <li>Optionen werden mit der geschlossenen Black-Scholes-Merton-Formel für europäische Optionen ohne Dividenden bewertet. Die Normalverteilung berechnet die Näherung nach Abramowitz &amp; Stegun (maximaler Fehler etwa 0,00000008).</li>
+        </ul>
+        <p>Alles läuft in Ihrem Browser. Ihre Eingaben werden nicht an uns übertragen.</p>
+
+        <h2>Wie wir die Ergebnisse prüfen</h2>
+        <p>Bevor eine Änderung online geht, wird jeder Rechner in einem echten Browser gegen unabhängige Vergleichsrechnungen getestet:</p>
+        <ul>
+            <li>Kreditraten und Tilgungspläne gegen eine Monat-für-Monat-Simulation, die exakt bei einer Restschuld von null enden muss;</li>
+            <li>Sparergebnisse gegen eine monatliche Simulation, für beide Einzahlungszeitpunkte und für Teiljahre;</li>
+            <li>Optionspreise gegen die exakte Normalverteilung, die Griechen gegen numerische Ableitungen und die Put-Call-Parität.</li>
+        </ul>
+        <p>Die Beispiele in den Ratgebern werden genauso nachgerechnet. Länderspezifische Regeln – etwa Vorfälligkeitsentschädigungen – stammen aus offiziellen Quellen wie Gesetzen, Zentralbanken und Aufsichtsbehörden, und jeder Ratgeber nennt das Datum der letzten Prüfung.</p>
+
+        <h2>Unabhängigkeit</h2>
+        <p>Die Website ist ein nicht kommerzielles Projekt: Sie zeigt keine Werbung, setzt keine Cookies und hat keine bezahlten Platzierungen, Partnerbanken oder Affiliate-Links. Kein Kreditgeber kann dafür bezahlen, ein Ergebnis oder eine Empfehlung zu ändern. Einzelheiten finden Sie in der <a href="datenschutz.html">Datenschutzerklärung</a>.</p>
+
+        <h2>Was diese Website nicht ist</h2>
+        <p>Die Ergebnisse sind Schätzungen zu Bildungszwecken, keine Finanzberatung. Banken können leicht abweichend rechnen (etwa wegen Gebühren, Versicherungen, Rundung oder Zinsmethoden). Prüfen Sie vor jeder Unterschrift das offizielle Angebot der Bank, zum Beispiel das ESIS-Merkblatt.</p>
+
+        <h2>Kontakt und Korrekturen</h2>
+        <p>Sie haben einen Fehler gefunden oder vermissen einen Rechner? Sie erreichen den Entwickler über sein GitHub-Profil: <a href="https://github.com/mihaly5" target="_blank" rel="noopener">github.com/mihaly5</a>. Korrekturen sind willkommen und werden in allen vier Sprachen umgesetzt.</p>
+
+        <p><em>Zuletzt geprüft: Dezember 2026</em></p>
+    </div>
+
+    <footer>
+        <p>&copy; 2025–2026 Alle Rechte vorbehalten. | <a href="index.html">Startseite</a> | <a href="ueber-uns.html">Über uns</a> | <a href="datenschutz.html">Datenschutz</a></p>
+        <p style="font-size:0.8em;">Alle Berechnungen dienen nur der Information und stellen keine Finanz- oder Anlageberatung dar.</p>
+    </footer>
+
+</body>
+</html>

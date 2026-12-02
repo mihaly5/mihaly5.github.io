@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loan Calculator – Monthly Payment and Total Interest</title>
+    <meta name="description" content="Loan and mortgage calculator with a practical guide: how lenders calculate your monthly payment, interest rate vs. APR, how much you can afford, and fixed vs. variable rates.">
+    <link rel="stylesheet" href="../style.css">
+    <link rel="canonical" href="https://mihaly5.github.io/en/loan-calculator.html">
+    <link rel="alternate" hreflang="hu" href="https://mihaly5.github.io/hitel.html">
+    <link rel="alternate" hreflang="en" href="https://mihaly5.github.io/en/loan-calculator.html">
+    <link rel="alternate" hreflang="de" href="https://mihaly5.github.io/de/kreditrechner.html">
+    <link rel="alternate" hreflang="es" href="https://mihaly5.github.io/es/calculadora-prestamos.html">
+    <link rel="alternate" hreflang="x-default" href="https://mihaly5.github.io/en/loan-calculator.html">
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+    <nav>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="compound-interest.html">Compound Interest</a></li>
+            <li><a href="loan-calculator.html" class="active">Loan Calculator</a></li>
+            <li><a href="black-scholes.html">Black-Scholes</a></li>
+        </ul>
+        <div class="lang-switch"><a href="../hitel.html" hreflang="hu" lang="hu" title="Magyar">HU</a> <a href="loan-calculator.html" hreflang="en" lang="en" title="English" class="current" aria-current="page">EN</a> <a href="../de/kreditrechner.html" hreflang="de" lang="de" title="Deutsch">DE</a> <a href="../es/calculadora-prestamos.html" hreflang="es" lang="es" title="Español">ES</a></div>
+    </nav>
+
+    <div class="container">
+        <h1>Loan Payment Calculator</h1>
+        <p class="subtitle">How much will you pay each month? Calculate it exactly.</p>
+
+        <label for="currency">Currency:</label>
+        <select id="currency">
+            <option value="USD">$ (USD)</option>
+            <option value="EUR">€ (EUR)</option>
+            <option value="GBP">£ (GBP)</option>
+            <option value="HUF">Ft (HUF)</option>
+        </select>
+
+        <label for="loan-amount">Loan amount (<span class="cur">$</span>):</label>
+        <input type="text" inputmode="numeric" id="loan-amount" placeholder="e.g. 300 000" oninput="formatNumberInput(this)">
+
+        <label for="interest-rate">Annual nominal interest rate (%):</label>
+        <input type="number" id="interest-rate" placeholder="e.g. 6.5" min="0" step="any">
+
+        <label for="loan-years">Loan term (years):</label>
+        <input type="number" id="loan-years" placeholder="e.g. 30" min="0.1" step="any">
+
+        <button class="calc-btn" onclick="calculateLoan()">Calculate Payment</button>
+
+        <div class="result" id="loan-result" style="display:none;"></div>
+    </div>
+
+    <div class="container seo-content">
+        <h2>A Practical Guide to Loan Repayments</h2>
+
+        <p>Taking out a loan is one of the biggest financial decisions most people make. Whether it is a mortgage, a personal loan or a car loan, the math behind it is the same. This calculator and the guide below help you see through the offers you get from lenders.</p>
+
+        <h3>1. How amortizing loans work</h3>
+        <p>Most mortgages and personal loans are amortizing (annuity) loans: the lender sets the monthly payment so that it stays the same for the whole term (or for the fixed-rate period). That makes your budget predictable, but it has an important side effect:</p>
+        <ul>
+            <li><strong>At the start of the term:</strong> Most of each payment is <em>interest</em>, and only the rest reduces what you owe (the principal). On a $300,000, 30-year mortgage at 6.5%, the monthly payment is about $1,896, and 86% of the first payment is interest.</li>
+            <li><strong>At the end of the term:</strong> This reverses, and you are paying back almost only principal.</li>
+        </ul>
+        <p>That is why early repayment can be disappointing. In the example above, after 5 years you have paid in about $114,000, yet the balance has only fallen to about $281,000. Over the full 30 years you would pay around $383,000 in interest – more than the amount you borrowed.</p>
+
+        <h3>2. Interest rate vs. APR: which one matters?</h3>
+        <p>Ads often show the interest rate in large print and the APR in small print. What is the difference?</p>
+        <ul>
+            <li><strong>Interest rate:</strong> The price of borrowing the money itself. This calculator uses it to work out the monthly payment.</li>
+            <li><strong>APR (annual percentage rate):</strong> The “real” annual cost. It includes the interest <em>plus</em> required fees such as origination or arrangement fees, broker fees and other mandatory charges. In the EU it is called the APRC (annual percentage rate of charge).</li>
+        </ul>
+        <p><strong>Rule of thumb:</strong> when comparing loans, ALWAYS compare the APR, because it includes the costs that the headline rate leaves out.</p>
+
+        <h3>3. How much can I afford?</h3>
+        <p>Lenders look at how much of your income already goes to debt – your debt-to-income (DTI) ratio. Some countries set legal limits; in Hungary, for example, the central bank caps mortgage payments at 25–60% of net income, depending on income and how long the rate is fixed. In the US, a classic guideline is the 28/36 rule: housing costs of no more than 28% of gross income, and all debt payments together no more than 36%.</p>
+        <p>Whatever the rules allow, for real financial safety it is wise to keep your total loan payments below about <strong>30% of your take-home pay</strong>, so you still have room for savings and unexpected costs.</p>
+
+        <h3>4. Fixed vs. variable rate</h3>
+        <p>Next to the loan term, the type of interest rate is the most important choice:</p>
+        <ul>
+            <li><strong>Variable (adjustable) rate:</strong> Usually cheaper at the start, but risky. If central bank rates rise, your payment can jump sharply.</li>
+            <li><strong>Fixed rate (e.g. for 10 years or the whole term):</strong> May cost a little more at first, but gives you certainty. You know exactly what you will pay in 5 or 10 years, whatever happens in the economy.</li>
+        </ul>
+
+        <h3>The formula behind the calculator</h3>
+        <div class="formula">
+            \[ PMT = P \cdot \frac{r(1+r)^n}{(1+r)^n - 1} \]
+        </div>
+        <p>Where <em>PMT</em> is the monthly payment, <em>P</em> is the amount borrowed, <em>r</em> is the monthly interest rate (annual rate / 12) and <em>n</em> is the number of months.</p>
+    
+        <h3>5. Nominal vs. effective rate &amp; the discrete compounding trap</h3>
+        <p>Banks quote loans using an <strong>annual nominal rate</strong> \(r_{\text{nom}}\), then divide it by 12 to get the monthly rate \(r = r_{\text{nom}} / 12\). Because interest compounds every month, the true <strong>effective annual rate (EAR)</strong> is strictly higher than the headline rate:</p>
+        <div class="formula">
+            \[ \text{EAR} = \left(1 + \frac{r_{\text{nom}}}{12}\right)^{12} - 1 \]
+        </div>
+        <p>For example, a 7.00% nominal rate compounded monthly equals an effective annual rate of <strong>7.23%</strong>. Over a 25- or 30-year mortgage the day-count basis matters too: a lender that charges Actual/360 (365 days of interest on a 360-day year) instead of 30/360 adds roughly $6,400 of interest to a $300,000, 30-year loan at 6.5%.</p>
+        <p>You can also compute the exact <strong>remaining principal balance</strong> after \(k\) monthly payments analytically:</p>
+        <div class="formula">
+            \[ B_k = P \cdot \frac{(1+r)^n - (1+r)^k}{(1+r)^n - 1} \]
+        </div>
+        <p>Because \((1+r)^k\) grows slowly in the early years, making even modest extra principal payments early in the loan cuts far more future interest than making the same payment near the end of the term.</p>
+
+
+        <div class="related-box">
+            <h3>Related guides</h3>
+            <ul>
+                <li><a href="extra-repayments.html">Extra mortgage repayments: are they worth it?</a></li>
+                <li><a href="compare-loan-offers.html">How to compare loan offers: APR, points and fees</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2025–2026 All rights reserved. | <a href="index.html">Home</a> | <a href="about.html">About</a> | <a href="privacy.html">Privacy Policy</a></p>
+        <p style="font-size:0.8em;">Calculations are for educational and informational purposes only and are not financial advice.</p>
+    </footer>
+
+    <script>
+        window.PAGE_CONFIG = {"locale": "en-US", "currency": "USD", "t": {"errAmount": "Please enter the loan amount.", "errRate": "Please enter a valid interest rate (0 or a positive number).", "errYears": "The loan term must be greater than 0 years.", "monthly": "Monthly payment", "total": "Total repaid", "interest": "Of which interest", "schedule": "Amortization schedule (by year)", "colYear": "Year", "colPaid": "Payments", "colInterest": "Interest", "colPrincipal": "Principal", "colBalance": "Remaining balance", "colTotal": "Total"}};
+    </script>
+    <script src="../js/calculators.js"></script>
+
+</body>
+</html>

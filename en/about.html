@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About the Financial Modeling Portal – Who We Are and How We Check the Math</title>
+    <meta name="description" content="Who runs the Financial Modeling Portal, why the calculators are free, which formulas they use, how every result is tested, and how to report an error.">
+    <link rel="stylesheet" href="../style.css">
+    <link rel="canonical" href="https://mihaly5.github.io/en/about.html">
+    <link rel="alternate" hreflang="hu" href="https://mihaly5.github.io/rolunk.html">
+    <link rel="alternate" hreflang="en" href="https://mihaly5.github.io/en/about.html">
+    <link rel="alternate" hreflang="de" href="https://mihaly5.github.io/de/ueber-uns.html">
+    <link rel="alternate" hreflang="es" href="https://mihaly5.github.io/es/acerca-de.html">
+    <link rel="alternate" hreflang="x-default" href="https://mihaly5.github.io/en/about.html">
+</head>
+<body>
+
+    <nav>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="compound-interest.html">Compound Interest</a></li>
+            <li><a href="loan-calculator.html">Loan Calculator</a></li>
+            <li><a href="black-scholes.html">Black-Scholes</a></li>
+        </ul>
+        <div class="lang-switch"><a href="../rolunk.html" hreflang="hu" lang="hu" title="Magyar">HU</a> <a href="about.html" hreflang="en" lang="en" title="English" class="current" aria-current="page">EN</a> <a href="../de/ueber-uns.html" hreflang="de" lang="de" title="Deutsch">DE</a> <a href="../es/acerca-de.html" hreflang="es" lang="es" title="Español">ES</a></div>
+    </nav>
+
+    <div class="container seo-content">
+        <h1>About the Financial Modeling Portal</h1>
+
+        <p>The Financial Modeling Portal is a small, independent website with free financial calculators and practical guides in four languages: English, Hungarian, German and Spanish. It is built and maintained by an independent developer from Hungary, with one goal: to show the real math behind everyday money decisions – loans, savings and options – without asking for your email address or selling you a product.</p>
+
+        <h2>What you will find here</h2>
+        <ul>
+            <li><strong><a href="loan-calculator.html">Loan calculator</a></strong> – monthly payment, total interest and a year-by-year amortization schedule.</li>
+            <li><strong><a href="compound-interest.html">Compound interest calculator</a></strong> – savings growth with monthly contributions, shown on a chart.</li>
+            <li><strong><a href="black-scholes.html">Black-Scholes option pricer</a></strong> – theoretical call and put prices with the Greeks.</li>
+            <li><strong>Guides</strong> – <a href="extra-repayments.html">whether extra repayments are worth it</a> and <a href="compare-loan-offers.html">how to compare loan offers</a>, each with fully worked examples.</li>
+        </ul>
+
+        <h2>How the calculations work</h2>
+        <p>All calculators use standard, published formulas, and each page shows the formula it uses:</p>
+        <ul>
+            <li>Loans use the annuity formula for a fixed monthly payment with monthly interest (annual rate ÷ 12).</li>
+            <li>Savings use monthly compounding, with contributions at the start or end of each month.</li>
+            <li>Options use the Black-Scholes-Merton closed-form solution for European options without dividends. The normal distribution is evaluated with the Abramowitz &amp; Stegun approximation (maximum error about 0.00000008).</li>
+        </ul>
+        <p>Everything runs in your browser. Nothing you type is sent to us.</p>
+
+        <h2>How we check the results</h2>
+        <p>Before a change goes live, every calculator is tested in a real browser against independent reference calculations:</p>
+        <ul>
+            <li>loan payments and schedules against a month-by-month simulation that must end at a balance of exactly zero;</li>
+            <li>savings results against a month-by-month simulation, for both payment timings and for partial years;</li>
+            <li>option prices against an exact normal distribution, and the Greeks against numerical derivatives and put-call parity.</li>
+        </ul>
+        <p>The worked examples in the guides are recalculated the same way. Rules that differ by country – prepayment fees, lending limits – are taken from official sources such as laws, central banks and regulators, and each guide shows the date it was last reviewed.</p>
+
+        <h2>Independence</h2>
+        <p>The site is a non-commercial project: it shows no ads, sets no cookies and has no paid placements, partner banks or affiliate links. No lender can pay to change a result or a recommendation. Details are in the <a href="privacy.html">Privacy Policy</a>.</p>
+
+        <h2>What this site is not</h2>
+        <p>The results are educational estimates, not financial advice. Banks may calculate slightly differently (for example because of fees, insurance, rounding or day-count conventions). Before you sign anything, check the lender's official offer document.</p>
+
+        <h2>Contact and corrections</h2>
+        <p>Found an error, or missing a calculator? You can reach the developer through their GitHub profile: <a href="https://github.com/mihaly5" target="_blank" rel="noopener">github.com/mihaly5</a>. Corrections are welcome and are fixed in all four languages.</p>
+
+        <p><em>Last reviewed: December 2026</em></p>
+    </div>
+
+    <footer>
+        <p>&copy; 2025–2026 All rights reserved. | <a href="index.html">Home</a> | <a href="about.html">About</a> | <a href="privacy.html">Privacy Policy</a></p>
+        <p style="font-size:0.8em;">Calculations are for educational and informational purposes only and are not financial advice.</p>
+    </footer>
+
+</body>
+</html>

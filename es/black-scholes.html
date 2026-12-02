@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora Black-Scholes – Precio de opciones y griegas</title>
+    <meta name="description" content="Calculadora Black-Scholes con las griegas (Delta, Gamma, Theta, Vega). Calcula el precio teórico de opciones call y put europeas con fórmulas numéricamente estables. Gratis.">
+    <link rel="stylesheet" href="../style.css">
+    <link rel="canonical" href="https://mihaly5.github.io/es/black-scholes.html">
+    <link rel="alternate" hreflang="hu" href="https://mihaly5.github.io/black_scholes.html">
+    <link rel="alternate" hreflang="en" href="https://mihaly5.github.io/en/black-scholes.html">
+    <link rel="alternate" hreflang="de" href="https://mihaly5.github.io/de/black-scholes.html">
+    <link rel="alternate" hreflang="es" href="https://mihaly5.github.io/es/black-scholes.html">
+    <link rel="alternate" hreflang="x-default" href="https://mihaly5.github.io/en/black-scholes.html">
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+    <nav>
+        <ul>
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="interes-compuesto.html">Interés compuesto</a></li>
+            <li><a href="calculadora-prestamos.html">Préstamos</a></li>
+            <li><a href="black-scholes.html" class="active">Black-Scholes</a></li>
+        </ul>
+        <div class="lang-switch"><a href="../black_scholes.html" hreflang="hu" lang="hu" title="Magyar">HU</a> <a href="../en/black-scholes.html" hreflang="en" lang="en" title="English">EN</a> <a href="../de/black-scholes.html" hreflang="de" lang="de" title="Deutsch">DE</a> <a href="black-scholes.html" hreflang="es" lang="es" title="Español" class="current" aria-current="page">ES</a></div>
+    </nav>
+
+    <div class="container">
+        <h1>Modelo Black-Scholes</h1>
+        <p class="subtitle">Valoración de opciones europeas y las griegas</p>
+
+        <label for="S">Precio de la acción:</label>
+        <input type="number" id="S" value="100" min="0.01" step="any">
+
+        <label for="K">Precio de ejercicio (strike):</label>
+        <input type="number" id="K" value="100" min="0.01" step="any">
+
+        <label for="T">Tiempo hasta el vencimiento (años):</label>
+        <input type="number" id="T" value="1" min="0.0001" step="any">
+
+        <label for="v">Volatilidad (σ, %):</label>
+        <input type="number" id="v" value="20" min="0.01" step="any">
+
+        <label for="r">Tipo de interés libre de riesgo (%):</label>
+        <div class="hint">(capitalización continua)</div>
+        <input type="number" id="r" value="5" step="any">
+
+        <p class="form-note">Los precios de las opciones se expresan en la misma moneda que el precio de la acción y el de ejercicio que introduzcas.</p>
+
+        <button class="calc-btn" onclick="calculateBS()">Calcular precio de la opción</button>
+
+        <div class="result" id="bs-result" style="display:none;"></div>
+    </div>
+
+    <div class="container seo-content">
+        <h2>Black-Scholes-Merton: Teoría, limitaciones y métodos numéricos</h2>
+
+        <div class="method-tabs" role="tablist" aria-label="Pestañas metodológicas de Black-Scholes">
+            <button type="button" class="method-tab-btn active" data-tab="bs-tab-overview" role="tab" aria-selected="true">Resumen y griegas</button>
+            <button type="button" class="method-tab-btn" data-tab="bs-tab-pde" role="tab" aria-selected="false">EDP y fórmulas analíticas</button>
+            <button type="button" class="method-tab-btn" data-tab="bs-tab-trap" role="tab" aria-selected="false">Trampa del tiempo discreto y numérica</button>
+        </div>
+
+        <div id="bs-tab-overview" class="method-tab-panel active" role="tabpanel">
+            <h3>¿Qué es el modelo Black-Scholes-Merton?</h3>
+            <p>El modelo Black-Scholes-Merton (1973) proporciona una solución analítica cerrada para valorar opciones europeas. Mediante una cartera delta-neutral reequilibrada continuamente (activo subyacente y bono libre de riesgo), Fischer Black, Myron Scholes y Robert Merton eliminaron el riesgo direccional y demostraron que el precio teórico justo es independiente de las preferencias de riesgo de los inversores. Scholes y Merton recibieron el Premio Nobel de Economía en 1997 (Black falleció en 1995).</p>
+
+            <h3>Supuestos fundamentales</h3>
+            <ul>
+                <li><strong>Ejercicio europeo:</strong> La opción solo puede ejercerse en la fecha de vencimiento \(T\).</li>
+                <li><strong>Sin dividendos:</strong> La formulación estándar asume que la acción no paga dividendos durante la vida de la opción. <em>(Si paga dividendos, se debe incluir un rendimiento continuo \(q\) o ajustes discretos.)</em></li>
+                <li><strong>Volatilidad y tipo libre de riesgo constantes:</strong> Tanto \(\sigma\) como \(r\) se suponen constantes en \([0, T]\).</li>
+                <li><strong>Mercados continuos y sin fricciones:</strong> Sin costes de transacción, sin restricciones a la venta en corto y sin saltos de precio.</li>
+            </ul>
+
+            <h3>Las griegas explicadas</h3>
+            <p>Los operadores y analistas cuantitativos emplean las derivadas parciales del precio de la opción —las «griegas»— para medir y cubrir el riesgo:</p>
+            <ul>
+                <li><strong>\(\Delta\) Delta (\(\partial V / \partial S\)):</strong> Sensibilidad al precio del subyacente. Para una call sin dividendos, \(\Delta_{\text{call}} = N(d_1) \in (0, 1)\), y para una put, \(\Delta_{\text{put}} = N(d_1) - 1 \in (-1, 0)\).</li>
+                <li><strong>\(\Gamma\) Gamma (\(\partial^2 V / \partial S^2\)):</strong> Curvatura del precio de la opción (rapidez con la que cambia Delta). Es idéntica para calls y puts: \(\Gamma = \frac{\phi(d_1)}{S\sigma\sqrt{T}}\).</li>
+                <li><strong>\(\Theta\) Theta (\(\partial V / \partial t\)):</strong> Deterioro temporal por día natural (theta anual dividida entre 365).</li>
+                <li><strong>\(\nu\) Vega (\(\partial V / \partial \sigma\)):</strong> Sensibilidad a la volatilidad por cada 1 punto porcentual de variación (p. ej., del 20 % al 21 %): \(\nu = \frac{S\phi(d_1)\sqrt{T}}{100}\).</li>
+            </ul>
+        </div>
+
+        <div id="bs-tab-pde" class="method-tab-panel" role="tabpanel">
+            <h3>Dinámica estocástica y la EDP de Black-Scholes</h3>
+            <p>El modelo asume que el precio del subyacente \(S_t\) sigue un movimiento browniano geométrico (GBM):</p>
+            <div class="formula">
+                \[ dS_t = \mu S_t\,dt + \sigma S_t\,dW_t \]
+            </div>
+            <p>Aplicando el lema de Itô al valor de la opción \(V(S, t)\) y construyendo la cartera localmente libre de riesgo \(\Pi = V - \frac{\partial V}{\partial S} S\), se obtiene la <strong>ecuación diferencial en derivadas parciales (EDP) de Black-Scholes</strong>:</p>
+            <div class="formula">
+                \[ \frac{\partial V}{\partial t} + \frac{1}{2}\sigma^2 S^2 \frac{\partial^2 V}{\partial S^2} + r S \frac{\partial V}{\partial S} - rV = 0 \]
+            </div>
+            <div class="callout-box">
+                <strong>Conexión con la física:</strong> Con los cambios de variable \(\tau = T - t\), \(x = \ln(S/K) + \left(r - \tfrac{1}{2}\sigma^2\right)\tau\) y \(V = e^{-r\tau}\,u(x, \tau)\), la EDP de Black-Scholes se convierte en la clásica <strong>ecuación unidimensional del calor (difusión)</strong> \(\frac{\partial u}{\partial \tau} = \frac{1}{2}\sigma^2 \frac{\partial^2 u}{\partial x^2}\). El desplazamiento de \(x\) elimina el término de deriva, y el factor \(e^{-r\tau}\), el descuento. Valorar una opción europea equivale matemáticamente a resolver un problema de difusión con el pago al vencimiento como condición inicial.
+            </div>
+
+            <h3>Solución analítica cerrada</h3>
+            <p>Con condiciones terminales \(\max(S_T - K, 0)\) (call) y \(\max(K - S_T, 0)\) (put), la solución exacta es:</p>
+            <div class="formula">
+                \[ C = S\,N(d_1) - K e^{-rT} N(d_2), \qquad P = K e^{-rT} N(-d_2) - S\,N(-d_1) \]
+            </div>
+            <div class="formula">
+                \[ d_1 = \frac{\ln(S/K) + \left(r + \frac{1}{2}\sigma^2\right)T}{\sigma\sqrt{T}}, \qquad d_2 = d_1 - \sigma\sqrt{T} \]
+            </div>
+            <p>Aquí \(N(\cdot)\) es la función de distribución acumulada normal estándar (CDF) y \(\phi(\cdot)\) su densidad. Ambos precios cumplen estrictamente la <strong>paridad Put-Call</strong>:</p>
+            <div class="formula">
+                \[ C - P = S - K e^{-rT} \]
+            </div>
+        </div>
+
+        <div id="bs-tab-trap" class="method-tab-panel" role="tabpanel">
+            <h3>La trampa del tiempo discreto (Por qué importa \(T &lt; 0{,}02\) años)</h3>
+            <p>Existe una tensión fundamental entre las matemáticas en tiempo continuo de Black-Scholes y la microestructura discreta de los mercados reales. El modelo supone una cobertura delta continua sin costes, pero las bolsas cierran por la noche y los fines de semana, la liquidez es finita y las noticias provocan saltos discontinuos.</p>
+            <p>Cerca del vencimiento (\(T \to 0\)), esta discrepancia se agudiza en opciones <em>at-the-money</em> (\(S \approx K\)):</p>
+            <ul>
+                <li><strong>Explosión de Gamma (Pin Risk):</strong> Como \(\Gamma \propto \frac{1}{S\sigma\sqrt{T}}\), Gamma diverge cuando \(T \to 0\). Un movimiento mínimo hace saltar Delta bruscamente entre 0 y 1, encareciendo o imposibilitando la cobertura discreta.</li>
+                <li><strong>Aceleración de Theta:</strong> El deterioro temporal ATM escala como \(\Theta \propto -\frac{1}{\sqrt{T}}\), concentrando la pérdida de valor temporal en las últimas sesiones.</li>
+                <li><strong>Predominio de los saltos:</strong> En horizontes de horas o pocos días, los saltos discretos dominan sobre la difusión browniana. Por eso la calculadora muestra un aviso automático cuando \(T &lt; 0{,}02\) años (~5 días de negociación).</li>
+            </ul>
+
+            <h3>Volatilidad constante frente a la sonrisa de volatilidad</h3>
+            <p>Los rendimientos reales presentan <em>colas pesadas</em> y asimetría negativa respecto a la distribución lognormal. Por ello el mercado asigna volatilidades implícitas más altas a las opciones fuera de dinero (especialmente puts OTM), formando la conocida <strong>sonrisa o sesgo de volatilidad (volatility smile / skew)</strong>. Para modelarlo se recurre a volatilidad local (Dupire), volatilidad estocástica (Heston) o difusión con saltos (Merton).</p>
+
+            <h3>Implementación numérica y estabilidad en las colas</h3>
+            <p>Como JavaScript no incluye una función de error nativa \(\operatorname{erf}(x)\), esta calculadora evalúa \(N(x)\) mediante la aproximación polinómica racional de <strong>Abramowitz &amp; Stegun 26.2.17</strong>, con un error absoluto máximo de \(\approx 7{,}5 \times 10^{-8}\).</p>
+            <ul>
+                <li><strong>Acotación en colas extremas:</strong> Para regímenes muy ITM/OTM donde \(|d_1|\) o \(|d_2| &gt; 8\), \(N(x)\) se fija exactamente en \(0\) o \(1\). El error que esto introduce es como máximo \(1 - N(8) \approx 6{,}2 \times 10^{-16}\), solo unas pocas veces la precisión de máquina en doble precisión (\(2{,}2 \times 10^{-16}\)) y muy inferior al error de la propia aproximación, por lo que nunca cambia un dígito mostrado.</li>
+                <li><strong>Protección de no negatividad:</strong> Los precios se acotan con \(\max(0, \cdot)\) para que pequeños errores de cancelación en opciones muy OTM nunca produzcan precios negativos.</li>
+            </ul>
+        </div>
+
+    </div>
+
+    <footer>
+        <p>&copy; 2025–2026 Todos los derechos reservados. | <a href="index.html">Inicio</a> | <a href="acerca-de.html">Acerca de</a> | <a href="privacidad.html">Privacidad</a></p>
+        <p style="font-size:0.8em;">Los cálculos son orientativos, con fines educativos e informativos, y no constituyen asesoramiento financiero.</p>
+    </footer>
+
+    <script>
+        window.PAGE_CONFIG = {"locale": "es-ES", "currency": "EUR", "t": {"errInvalid": "Rellena todos los campos con números válidos.", "errPositive": "El precio de la acción y el precio de ejercicio deben ser positivos.", "errTime": "El tiempo hasta el vencimiento debe ser mayor que 0.", "errVol": "La volatilidad debe ser mayor que 0.", "warnShort": "<strong>Aviso:</strong> Vencimiento muy corto ({n} años). Cerca del vencimiento, la precisión del modelo Black-Scholes puede disminuir porque los precios de mercado se mueven a saltos.", "callPrice": "Precio CALL", "putPrice": "Precio PUT", "greeks": "Las griegas", "perDay": "por día natural", "perPoint": "por 1 p.p. de vol."}};
+    </script>
+    <script src="../js/calculators.js"></script>
+
+</body>
+</html>

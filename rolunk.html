@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rólunk – Ki készíti a Pénzügyi Modellező Portált, és hogyan ellenőrizzük a számításokat</title>
+    <meta name="description" content="Ki üzemelteti a Pénzügyi Modellező Portált, miért ingyenesek a kalkulátorok, milyen képleteket használnak, hogyan teszteljük az eredményeket, és hogyan jelezhetsz hibát.">
+    <link rel="stylesheet" href="style.css">
+    <link rel="canonical" href="https://mihaly5.github.io/rolunk.html">
+    <link rel="alternate" hreflang="hu" href="https://mihaly5.github.io/rolunk.html">
+    <link rel="alternate" hreflang="en" href="https://mihaly5.github.io/en/about.html">
+    <link rel="alternate" hreflang="de" href="https://mihaly5.github.io/de/ueber-uns.html">
+    <link rel="alternate" hreflang="es" href="https://mihaly5.github.io/es/acerca-de.html">
+    <link rel="alternate" hreflang="x-default" href="https://mihaly5.github.io/en/about.html">
+</head>
+<body>
+
+    <nav>
+        <ul>
+            <li><a href="index.html">Főoldal</a></li>
+            <li><a href="kamatos.html">Kamatos kamat</a></li>
+            <li><a href="hitel.html">Hitelkalkulátor</a></li>
+            <li><a href="black_scholes.html">Black-Scholes</a></li>
+        </ul>
+        <div class="lang-switch"><a href="rolunk.html" hreflang="hu" lang="hu" title="Magyar" class="current" aria-current="page">HU</a> <a href="en/about.html" hreflang="en" lang="en" title="English">EN</a> <a href="de/ueber-uns.html" hreflang="de" lang="de" title="Deutsch">DE</a> <a href="es/acerca-de.html" hreflang="es" lang="es" title="Español">ES</a></div>
+    </nav>
+
+    <div class="container seo-content">
+        <h1>A Pénzügyi Modellező Portálról</h1>
+
+        <p>A Pénzügyi Modellező Portál egy kis, független weboldal ingyenes pénzügyi kalkulátorokkal és gyakorlati útmutatókkal, négy nyelven: magyarul, angolul, németül és spanyolul. Egy magyarországi független fejlesztő készíti és tartja karban, egyetlen céllal: megmutatni a mindennapi pénzügyi döntések – hitel, megtakarítás, opciók – mögötti valódi matematikát, anélkül hogy az e-mail-címedet kérnénk vagy terméket próbálnánk eladni.</p>
+
+        <h2>Mit találsz itt?</h2>
+        <ul>
+            <li><strong><a href="hitel.html">Hitelkalkulátor</a></strong> – havi törlesztő, teljes kamatköltség és évenkénti törlesztési ütemterv.</li>
+            <li><strong><a href="kamatos.html">Kamatos kamat kalkulátor</a></strong> – a megtakarítás növekedése havi befizetésekkel, grafikonon.</li>
+            <li><strong><a href="black_scholes.html">Black-Scholes opcióárazó</a></strong> – elméleti call- és put-árak a görögökkel.</li>
+            <li><strong>Útmutatók</strong> – <a href="elotorlesztes.html">megéri-e az előtörlesztés</a>, és <a href="hitelajanlatok-osszehasonlitasa.html">hogyan hasonlítsd össze a hitelajánlatokat</a>, végigszámolt példákkal.</li>
+        </ul>
+
+        <h2>Hogyan számolnak a kalkulátorok?</h2>
+        <p>Minden kalkulátor szabványos, publikált képleteket használ, és minden oldal megmutatja a saját képletét:</p>
+        <ul>
+            <li>A hitelek az annuitásos képlettel számolnak: állandó havi részlet, havi kamat (éves kamat ÷ 12).</li>
+            <li>A megtakarítások havi tőkésítéssel számolnak, hó eleji vagy hó végi befizetéssel.</li>
+            <li>Az opciók a Black-Scholes-Merton zárt képletet használják osztalékot nem fizető európai opciókra. A normális eloszlást az Abramowitz–Stegun közelítés adja (legnagyobb hiba kb. 0,00000008).</li>
+        </ul>
+        <p>Minden a böngésződben fut. Semmi sem jut el hozzánk abból, amit beírsz.</p>
+
+        <h2>Hogyan ellenőrizzük az eredményeket?</h2>
+        <p>Minden változtatás előtt minden kalkulátort valódi böngészőben tesztelünk, független referenciaszámításokkal összevetve:</p>
+        <ul>
+            <li>a hiteltörlesztőt és az ütemtervet hónapról hónapra futó szimulációval, amelynek pontosan nulla tartozással kell zárulnia;</li>
+            <li>a megtakarítási eredményeket havi szimulációval, mindkét befizetési időpontra és tört évekre is;</li>
+            <li>az opciós árakat pontos normális eloszlással, a görögöket numerikus deriválással és a put–call paritással.</li>
+        </ul>
+        <p>Az útmutatók példáit ugyanígy újraszámoljuk. Az országonként eltérő szabályokat (előtörlesztési díjak, hitelezési korlátok) hivatalos forrásokból – jogszabályokból, a jegybanktól, felügyeletektől – vesszük, és minden útmutató feltünteti az utolsó ellenőrzés dátumát.</p>
+
+        <h2>Függetlenség</h2>
+        <p>Az oldal nem kereskedelmi célú: nem jelenít meg hirdetéseket, nem használ sütiket, és nincs fizetett elhelyezés, partnerbank vagy jutalékos (affiliate) link. Egyetlen hitelező sem fizethet azért, hogy egy eredmény vagy ajánlás megváltozzon. A részleteket az <a href="privacy.html">Adatvédelmi nyilatkozat</a> tartalmazza.</p>
+
+        <h2>Mi nem ez az oldal?</h2>
+        <p>Az eredmények oktatási célú becslések, nem pénzügyi tanácsadás. A bankok kissé eltérően számolhatnak (például díjak, biztosítások, kerekítés vagy kamatszámítási konvenciók miatt). Aláírás előtt mindig a bank hivatalos ajánlatát nézd meg.</p>
+
+        <h2>Kapcsolat és hibajelzés</h2>
+        <p>Hibát találtál, vagy hiányzik egy kalkulátor? A fejlesztőt a GitHub-profilján éred el: <a href="https://github.com/mihaly5" target="_blank" rel="noopener">github.com/mihaly5</a>. A javításokat mind a négy nyelven átvezetjük.</p>
+
+        <p><em>Utoljára ellenőrizve: 2026. december</em></p>
+    </div>
+
+    <footer>
+        <p>&copy; 2025–2026 Minden jog fenntartva. | <a href="index.html">Főoldal</a> | <a href="rolunk.html">Rólunk</a> | <a href="privacy.html">Adatvédelem</a></p>
+        <p style="font-size:0.8em;">Az oldalon található számítások tájékoztató jellegűek, nem minősülnek pénzügyi tanácsadásnak.</p>
+    </footer>
+
+</body>
+</html>

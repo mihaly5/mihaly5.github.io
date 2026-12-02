@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Acerca de – Quién está detrás del Portal de Modelización Financiera y cómo comprobamos los cálculos</title>
+    <meta name="description" content="Quién gestiona el Portal de Modelización Financiera, por qué las calculadoras son gratuitas, qué fórmulas usan, cómo se prueba cada resultado y cómo avisar de un error.">
+    <link rel="stylesheet" href="../style.css">
+    <link rel="canonical" href="https://mihaly5.github.io/es/acerca-de.html">
+    <link rel="alternate" hreflang="hu" href="https://mihaly5.github.io/rolunk.html">
+    <link rel="alternate" hreflang="en" href="https://mihaly5.github.io/en/about.html">
+    <link rel="alternate" hreflang="de" href="https://mihaly5.github.io/de/ueber-uns.html">
+    <link rel="alternate" hreflang="es" href="https://mihaly5.github.io/es/acerca-de.html">
+    <link rel="alternate" hreflang="x-default" href="https://mihaly5.github.io/en/about.html">
+</head>
+<body>
+
+    <nav>
+        <ul>
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="interes-compuesto.html">Interés compuesto</a></li>
+            <li><a href="calculadora-prestamos.html">Préstamos</a></li>
+            <li><a href="black-scholes.html">Black-Scholes</a></li>
+        </ul>
+        <div class="lang-switch"><a href="../rolunk.html" hreflang="hu" lang="hu" title="Magyar">HU</a> <a href="../en/about.html" hreflang="en" lang="en" title="English">EN</a> <a href="../de/ueber-uns.html" hreflang="de" lang="de" title="Deutsch">DE</a> <a href="acerca-de.html" hreflang="es" lang="es" title="Español" class="current" aria-current="page">ES</a></div>
+    </nav>
+
+    <div class="container seo-content">
+        <h1>Acerca del Portal de Modelización Financiera</h1>
+
+        <p>El Portal de Modelización Financiera es una web pequeña e independiente con calculadoras financieras gratuitas y guías prácticas en cuatro idiomas: español, inglés, alemán y húngaro. La crea y mantiene un desarrollador independiente de Hungría con un objetivo: mostrar las matemáticas reales que hay detrás de las decisiones de dinero del día a día –préstamos, ahorro y opciones– sin pedirte el correo electrónico ni intentar venderte un producto.</p>
+
+        <h2>Qué encontrarás aquí</h2>
+        <ul>
+            <li><strong><a href="calculadora-prestamos.html">Calculadora de préstamos</a></strong>: cuota mensual, intereses totales y cuadro de amortización anual.</li>
+            <li><strong><a href="interes-compuesto.html">Calculadora de interés compuesto</a></strong>: crecimiento del ahorro con aportaciones mensuales, en un gráfico.</li>
+            <li><strong><a href="black-scholes.html">Valorador de opciones Black-Scholes</a></strong>: precios teóricos de call y put con las griegas.</li>
+            <li><strong>Guías</strong>: <a href="amortizacion-anticipada.html">si compensa amortizar anticipadamente</a> y <a href="comparar-prestamos.html">cómo comparar ofertas de préstamo</a>, con ejemplos calculados paso a paso.</li>
+        </ul>
+
+        <h2>Cómo funcionan los cálculos</h2>
+        <p>Todas las calculadoras usan fórmulas estándar y publicadas, y cada página muestra la suya:</p>
+        <ul>
+            <li>Los préstamos usan el sistema francés: cuota mensual constante e interés mensual (TIN anual ÷ 12).</li>
+            <li>El ahorro usa capitalización mensual, con aportaciones a principio o a final de mes.</li>
+            <li>Las opciones usan la fórmula cerrada de Black-Scholes-Merton para opciones europeas sin dividendos. La distribución normal se calcula con la aproximación de Abramowitz y Stegun (error máximo de unos 0,00000008).</li>
+        </ul>
+        <p>Todo se ejecuta en tu navegador. Nada de lo que escribes nos llega.</p>
+
+        <h2>Cómo comprobamos los resultados</h2>
+        <p>Antes de publicar cualquier cambio, cada calculadora se prueba en un navegador real frente a cálculos de referencia independientes:</p>
+        <ul>
+            <li>las cuotas y el cuadro de amortización, frente a una simulación mes a mes que debe terminar con una deuda exactamente cero;</li>
+            <li>los resultados de ahorro, frente a una simulación mensual, para los dos momentos de pago y para fracciones de año;</li>
+            <li>los precios de opciones, frente a la distribución normal exacta, y las griegas frente a derivadas numéricas y la paridad put-call.</li>
+        </ul>
+        <p>Los ejemplos de las guías se recalculan del mismo modo. Las normas que cambian según el país –comisiones por amortización anticipada, límites de endeudamiento– proceden de fuentes oficiales como leyes, bancos centrales y supervisores, y cada guía indica la fecha de su última revisión.</p>
+
+        <h2>Independencia</h2>
+        <p>La web es un proyecto sin ánimo comercial: no muestra publicidad, no instala cookies y no tiene contenidos patrocinados, bancos asociados ni enlaces de afiliación. Ningún banco puede pagar para cambiar un resultado o una recomendación. Tienes los detalles en la <a href="privacidad.html">Política de Privacidad</a>.</p>
+
+        <h2>Lo que esta web no es</h2>
+        <p>Los resultados son estimaciones con fines educativos, no asesoramiento financiero. Los bancos pueden calcular de forma ligeramente distinta (por comisiones, seguros, redondeos o la base de cálculo de los días). Antes de firmar, revisa siempre la oferta oficial del banco, como la FEIN.</p>
+
+        <h2>Contacto y correcciones</h2>
+        <p>¿Has encontrado un error o echas en falta una calculadora? Puedes contactar con el desarrollador a través de su perfil de GitHub: <a href="https://github.com/mihaly5" target="_blank" rel="noopener">github.com/mihaly5</a>. Las correcciones son bienvenidas y se aplican en los cuatro idiomas.</p>
+
+        <p><em>Última revisión: diciembre de 2026</em></p>
+    </div>
+
+    <footer>
+        <p>&copy; 2025–2026 Todos los derechos reservados. | <a href="index.html">Inicio</a> | <a href="acerca-de.html">Acerca de</a> | <a href="privacidad.html">Privacidad</a></p>
+        <p style="font-size:0.8em;">Los cálculos son orientativos, con fines educativos e informativos, y no constituyen asesoramiento financiero.</p>
+    </footer>
+
+</body>
+</html>

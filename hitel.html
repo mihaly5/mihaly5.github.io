@@ -3,13 +3,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hitelkalkulátor - Számold ki a Törlesztődet Pontosan</title>
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2023839620373581"
-     crossorigin="anonymous"></script>
-    <meta name="description" content="Részletes hitelkalkulátor és útmutató. Tudja meg, hogyan számítják a bankok a törlesztőrészletet, mi a különbség a THM és a kamat között, és hogyan kerülje el az eladósodást.">
+    <title>Hitelkalkulátor – Számold ki a törlesztődet pontosan</title>
+    <meta name="description" content="Részletes hitelkalkulátor és útmutató: hogyan számítják a bankok a törlesztőrészletet, mi a különbség a THM és a kamat között, és mekkora hitelt engednek a 2026-os JTM-szabályok.">
     <link rel="stylesheet" href="style.css">
-    
-    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <link rel="canonical" href="https://mihaly5.github.io/hitel.html">
+    <link rel="alternate" hreflang="hu" href="https://mihaly5.github.io/hitel.html">
+    <link rel="alternate" hreflang="en" href="https://mihaly5.github.io/en/loan-calculator.html">
+    <link rel="alternate" hreflang="de" href="https://mihaly5.github.io/de/kreditrechner.html">
+    <link rel="alternate" hreflang="es" href="https://mihaly5.github.io/es/calculadora-prestamos.html">
+    <link rel="alternate" hreflang="x-default" href="https://mihaly5.github.io/en/loan-calculator.html">
     <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
 </head>
 <body>
@@ -17,24 +19,33 @@
     <nav>
         <ul>
             <li><a href="index.html">Főoldal</a></li>
-            <li><a href="kamatos.html">Befektetés</a></li>
-            <li><a href="hitel.html" style="color:#3b82f6;">Hitelkalkulátor</a></li>
-            <li><a href="black_scholes.html">Pro: Black-Scholes</a></li>
+            <li><a href="kamatos.html">Kamatos kamat</a></li>
+            <li><a href="hitel.html" class="active">Hitelkalkulátor</a></li>
+            <li><a href="black_scholes.html">Black-Scholes</a></li>
         </ul>
+        <div class="lang-switch"><a href="hitel.html" hreflang="hu" lang="hu" title="Magyar" class="current" aria-current="page">HU</a> <a href="en/loan-calculator.html" hreflang="en" lang="en" title="English">EN</a> <a href="de/kreditrechner.html" hreflang="de" lang="de" title="Deutsch">DE</a> <a href="es/calculadora-prestamos.html" hreflang="es" lang="es" title="Español">ES</a></div>
     </nav>
 
     <div class="container">
         <h1>Hitel Törlesztő Kalkulátor</h1>
-        <p style="text-align:center; color:#94a3b8;">Mennyit kell fizetned havonta? Számold ki pontosan!</p>
-        
-        <label>Hitelösszeg (Ft):</label>
-        <input type="text" id="loan-amount" placeholder="Pl. 10 000 000" oninput="formatNumberInput(this)">
+        <p class="subtitle">Mennyit kell fizetned havonta? Számold ki pontosan!</p>
 
-        <label>Éves nominális kamatláb (%):</label>
-        <input type="number" id="interest-rate" placeholder="Pl. 8.5" min="0" step="0.1">
+        <label for="currency">Pénznem:</label>
+        <select id="currency">
+            <option value="HUF">Ft (HUF)</option>
+            <option value="EUR">€ (EUR)</option>
+            <option value="USD">$ (USD)</option>
+            <option value="GBP">£ (GBP)</option>
+        </select>
 
-        <label>Futamidő (Év):</label>
-        <input type="number" id="loan-years" placeholder="Pl. 20" min="1">
+        <label for="loan-amount">Hitelösszeg (<span class="cur">Ft</span>):</label>
+        <input type="text" inputmode="numeric" id="loan-amount" placeholder="Pl. 10 000 000" oninput="formatNumberInput(this)">
+
+        <label for="interest-rate">Éves nominális kamatláb (%):</label>
+        <input type="number" id="interest-rate" placeholder="Pl. 8.5" min="0" step="any">
+
+        <label for="loan-years">Futamidő (év):</label>
+        <input type="number" id="loan-years" placeholder="Pl. 20" min="0.1" step="any">
 
         <button class="calc-btn" onclick="calculateLoan()">Törlesztő Kiszámolása</button>
 
@@ -42,36 +53,43 @@
     </div>
 
     <div class="container seo-content">
-        <h2>Átfogó Útmutató a Hitel Törlesztéshez és Banki Számításokhoz</h2>
-        
+        <h2>Átfogó Útmutató a Hiteltörlesztéshez és a Banki Számításokhoz</h2>
+
         <p>A hitelfelvétel az egyik legnagyobb pénzügyi döntés egy ember életében. Legyen szó lakáshitelről, személyi kölcsönről vagy autólízingről, a matematika mögötte ugyanaz. Ezzel a kalkulátorral és az alábbi útmutatóval segítünk átlátni a banki ajánlatokat.</p>
 
-        <h3>1. Az Annuitásos Hitel Csapdája és Előnye</h3>
-        <p>A legtöbb magyarországi lakossági hitel "annuitásos". Ez azt jelenti, hogy a bank úgy számolja ki a havi részletet, hogy az a futamidő végéig (vagy a kamatperiódus végéig) változatlan maradjon. Ez kiszámíthatóságot ad, de van egy fontos tulajdonsága:</p>
+        <h3>1. Az annuitásos hitel csapdája és előnye</h3>
+        <p>A legtöbb magyarországi lakossági hitel „annuitásos”. Ez azt jelenti, hogy a bank úgy számolja ki a havi részletet, hogy az a futamidő végéig (vagy a kamatperiódus végéig) változatlan maradjon. Ez kiszámíthatóságot ad, de van egy fontos tulajdonsága:</p>
         <ul>
-            <li><strong>A futamidő elején:</strong> A befizetett összegnek akár 70-80%-a is lehet a <em>kamat</em>, és csak a maradék csökkenti a tényleges tartozást (tőketörlesztés).</li>
+            <li><strong>A futamidő elején:</strong> A befizetett összegnek akár 70-80%-a is lehet <em>kamat</em>, és csak a maradék csökkenti a tényleges tartozást (tőketörlesztés). Egy 10 millió forintos, 20 éves, 8,5%-os hitelnél az első részlet 82%-a kamat.</li>
             <li><strong>A futamidő végén:</strong> Ez megfordul, és szinte csak a tőkét fizeted vissza.</li>
         </ul>
-        <p>Ezért van az, hogy ha egy 20 éves hitelt 5 év után akarsz végtörleszteni, csalódottan látod majd, hogy a tartozásod alig csökkent, pedig "már 5 éve fizeted".</p>
+        <p>Ezért van az, hogy ha egy 20 éves hitelt 5 év után akarsz végtörleszteni, csalódottan látod majd, hogy a tartozásod alig csökkent, pedig „már 5 éve fizeted”. A fenti példában 5 év alatt kb. 5,2 millió forintot fizetsz be, a tartozás mégis csak kb. 8,8 millióra csökken.</p>
 
-        <h3>2. Kamat vs. THM: Mit kell nézni?</h3>
+        <h3>2. Kamat vs. THM: mit kell nézni?</h3>
         <p>A hirdetésekben gyakran nagy betűkkel szerepel a kamat, de apró betűvel a THM. Mi a különbség?</p>
         <ul>
-            <li><strong>Ügyleti Kamat:</strong> Ez a pénz használati díja. A kalkulátorunk ezt használja a matematikai törlesztő kiszámításához.</li>
-            <li><strong>THM (Teljes Hiteldíj Mutató):</strong> Ez a "valós" ár. Tartalmazza a kamatot, PLUSZ a kezelési költséget, folyósítási díjat, kötelező számlavezetés díját, értékbecslést, stb.</li>
+            <li><strong>Ügyleti kamat:</strong> Ez a pénz használati díja. A kalkulátorunk ezt használja a törlesztőrészlet kiszámításához.</li>
+            <li><strong>THM (Teljes Hiteldíj Mutató):</strong> Ez a „valós” ár. Tartalmazza a kamatot, PLUSZ a kezelési költséget, a folyósítási díjat, a kötelező számlavezetés díját, az értékbecslést stb.</li>
         </ul>
         <p><strong>Szabály:</strong> Hitelek összehasonlításakor MINDIG a THM-et kell nézni, mert az tartalmazza a rejtett költségeket is.</p>
 
         <h3>3. JTM: Mennyi hitelt kaphatok?</h3>
-        <p>A Magyar Nemzeti Bank (MNB) szabályozza, hogy a jövedelmed mekkora részét fordíthatod törlesztésre. Ezt hívják Jövedelemarányos Törlesztőrészlet Mutatónak (JTM).</p>
-        <p>Általánosságban (a szabályok változhatnak):</p>
-        <ul>
-            <li>Ha a nettó jövedelmed 600.000 Ft alatt van, a törlesztő nem lehet több a jövedelem 50%-ánál.</li>
-            <li>Ha felette van, akkor 60%-ig terhelhető.</li>
-        </ul>
+        <p>A Magyar Nemzeti Bank (MNB) szabályozza, hogy a jövedelmed mekkora részét fordíthatod törlesztésre. Ezt hívják Jövedelemarányos Törlesztőrészlet Mutatónak (JTM). A határ a havi nettó jövedelmedtől és – lakáshitelnél – attól függ, hogy mennyi időre rögzített a kamat.</p>
+        <p>A 2026. január 1-jétől érvényes szabályok szerint forint alapú lakáshitelnél a havi törlesztő legfeljebb a nettó jövedelem alábbi része lehet:</p>
+        <table class="data-table">
+            <thead>
+                <tr><th>Kamatperiódus</th><th>800 000 Ft alatti jövedelemnél</th><th>800 000 Ft vagy afeletti jövedelemnél</th></tr>
+            </thead>
+            <tbody>
+                <tr><td>5 évnél rövidebb</td><td>25%</td><td>30%</td></tr>
+                <tr><td>5–10 év</td><td>35%</td><td>40%</td></tr>
+                <tr><td>10 év vagy hosszabb</td><td>50%</td><td>60%</td></tr>
+            </tbody>
+        </table>
+        <p>Személyi kölcsönnél 800 000 Ft nettó jövedelem alatt 50%, felette 60% a határ. (2025 végéig ez a jövedelemhatár 600 000 Ft volt.) A bankok ennél szigorúbbak is lehetnek, és a szabályok változhatnak, ezért igénylés előtt érdemes a bankkal egyeztetni.</p>
         <p>Azonban a pénzügyi biztonság érdekében javasolt, hogy a törlesztő ne haladja meg a családi bevétel <strong>30%-át</strong>.</p>
 
-        <h3>4. Változó vs. Fix Kamatozás</h3>
+        <h3>4. Változó vs. fix kamatozás</h3>
         <p>A futamidő kiválasztása mellett a kamatperiódus a legfontosabb döntés:</p>
         <ul>
             <li><strong>Változó kamatozás (pl. 3 havonta változó):</strong> Kezdetben általában olcsóbb, de kockázatos. Ha a jegybanki alapkamat emelkedik, a törlesztőd drasztikusan megugorhat.</li>
@@ -83,71 +101,38 @@
             \[ PMT = P \cdot \frac{r(1+r)^n}{(1+r)^n - 1} \]
         </div>
         <p>Ahol <em>PMT</em> a havi törlesztő, <em>P</em> a felvett hitel, <em>r</em> a havi kamatláb (éves/12), és <em>n</em> a hónapok száma.</p>
+    
+        <h3>5. Névleges vs. effektív kamat és a diszkrét tőkésítés csapdája</h3>
+        <p>A bankok a hiteleket <strong>éves névleges kamatlábbal</strong> (\(r_{\text{nom}}\)) hirdetik, majd a havi kamatszámításhoz ezt elosztják 12-vel (\(r = r_{\text{nom}} / 12\)). Mivel a kamatozás havonta történik, a tényleges <strong>effektív éves kamatláb (EAR)</strong> mindig magasabb a kiírt névleges kamatnál:</p>
+        <div class="formula">
+            \[ \text{EAR} = \left(1 + \frac{r_{\text{nom}}}{12}\right)^{12} - 1 \]
+        </div>
+        <p>Egy 7,00%-os éves névleges kamat havi tőkésítéssel valójában <strong>7,23%-os effektív kamatnak</strong> felel meg. Egy 20–30 éves lakáshitelnél a kamatszámítási konvenció is számít: ha a bank 30/360 helyett naptári nap/360 alapon számol (365 nap kamat egy 360 napos évre), egy 10 millió forintos, 20 éves, 8,5%-os hitel kamatköltsége kb. 180 000 forinttal nő.</p>
+        <p>A \(k\)-adik hónap után fennálló pontos <strong>tőketartozás</strong> analitikusan is felírható:</p>
+        <div class="formula">
+            \[ B_k = P \cdot \frac{(1+r)^n - (1+r)^k}{(1+r)^n - 1} \]
+        </div>
+        <p>Mivel \((1+r)^k\) az első években lassan nő, a futamidő elején végrehajtott kisebb előtörlesztés sokkal nagyobb kamatmegtakarítást eredményez, mint ugyanakkora összeg befizetése a futamidő végén.</p>
+
+
+        <div class="related-box">
+            <h3>Kapcsolódó útmutatók</h3>
+            <ul>
+                <li><a href="elotorlesztes.html">Előtörlesztés: mikor éri meg, és mennyit spórolhatsz vele?</a></li>
+                <li><a href="hitelajanlatok-osszehasonlitasa.html">Hitelajánlatok összehasonlítása: THM, díjak és kötelező termékek</a></li>
+            </ul>
+        </div>
     </div>
 
     <footer>
-        <p>&copy; 2025 Minden jog fenntartva. | <a href="index.html" style="color:#64748b; text-decoration:none;">Főoldal</a> | <a href="privacy.html" style="color:#64748b; text-decoration:none;">Adatvédelem</a></p>
-        <p style="font-size:0.8em;">Az oldalon található számítások tájékoztató jellegűek.</p>
+        <p>&copy; 2025–2026 Minden jog fenntartva. | <a href="index.html">Főoldal</a> | <a href="rolunk.html">Rólunk</a> | <a href="privacy.html">Adatvédelem</a></p>
+        <p style="font-size:0.8em;">Az oldalon található számítások tájékoztató jellegűek, nem minősülnek pénzügyi tanácsadásnak.</p>
     </footer>
 
     <script>
-        // --- 1. FORMATTER SCRIPT ---
-        function formatNumberInput(input) {
-            let original = input.value.replace(/\D/g, ''); 
-            if (original) {
-                input.value = original.replace(/\B(?=(\d{3})+(?!\d))/g, " ");
-            } else {
-                input.value = "";
-            }
-        }
-
-        function calculateLoan() {
-            // --- 2. INPUT BEOLVASÁS (FONTOS: Szóközök törlése!) ---
-            let amountStr = document.getElementById('loan-amount').value.replace(/\s/g, '');
-            let amount = parseFloat(amountStr);
-            
-            let rate = parseFloat(document.getElementById('interest-rate').value); 
-            let years = parseFloat(document.getElementById('loan-years').value);
-
-            // 3. VALIDATION
-            if (isNaN(amount) || amount < 0) { amount = 0; }
-            if (isNaN(rate) || rate < 0) { rate = 0; }
-
-            if (isNaN(years) || years <= 0) {
-                alert("A futamidőnek nagyobbnak kell lennie, mint 0 év!");
-                return;
-            }
-
-            // 4. CALCULATION
-            let n = years * 12; 
-            let monthlyPayment = 0;
-            let totalPayment = 0;
-            let totalInterest = 0;
-
-            if (rate <= 0) {
-                monthlyPayment = amount / n;
-                totalPayment = amount;
-                totalInterest = 0;
-            } else {
-                let r = (rate / 100) / 12;
-                monthlyPayment = amount * ( (r * Math.pow(1+r, n)) / (Math.pow(1+r, n) - 1) );
-                totalPayment = monthlyPayment * n;
-                totalInterest = totalPayment - amount;
-            }
-
-            // 5. DISPLAY RESULTS
-            let formatter = new Intl.NumberFormat('hu-HU', { style: 'currency', currency: 'HUF', maximumFractionDigits: 0 });
-
-            document.getElementById('loan-result').style.display = 'block';
-            document.getElementById('loan-result').innerHTML = 
-                `<strong>Havi Törlesztőrészlet:</strong> <span style="font-size:1.5em; color:#fff">${formatter.format(monthlyPayment)}</span><br>` +
-                `<div style="font-size:0.9em; margin-top:10px; color:#cbd5e1;">` +
-                `Teljes visszafizetés: ${formatter.format(totalPayment)}<br>` +
-                `Ebből kamat: ${formatter.format(totalInterest)}` +
-                `</div>`;
-                
-            if (window.MathJax) { MathJax.typeset(); }
-        }
+        window.PAGE_CONFIG = {"locale": "hu-HU", "currency": "HUF", "t": {"errAmount": "Kérlek, add meg a hitelösszeget!", "errRate": "Kérlek, adj meg érvényes kamatlábat (0 vagy pozitív szám)!", "errYears": "A futamidőnek nagyobbnak kell lennie, mint 0 év!", "monthly": "Havi törlesztőrészlet", "total": "Teljes visszafizetés", "interest": "Ebből kamat", "schedule": "Törlesztési ütemterv (évenként)", "colYear": "Év", "colPaid": "Befizetés", "colInterest": "Kamat", "colPrincipal": "Tőketörlesztés", "colBalance": "Fennmaradó tartozás", "colTotal": "Összesen"}};
     </script>
+    <script src="js/calculators.js"></script>
+
 </body>
 </html>

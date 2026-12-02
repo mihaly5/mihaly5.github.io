@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kreditrechner – Monatsrate und Zinskosten berechnen</title>
+    <meta name="description" content="Kreditrechner für Annuitätendarlehen mit Ratgeber: So berechnen Banken die Monatsrate, Sollzins vs. effektiver Jahreszins, wie viel Kredit Sie sich leisten können und was die Zinsbindung bedeutet.">
+    <link rel="stylesheet" href="../style.css">
+    <link rel="canonical" href="https://mihaly5.github.io/de/kreditrechner.html">
+    <link rel="alternate" hreflang="hu" href="https://mihaly5.github.io/hitel.html">
+    <link rel="alternate" hreflang="en" href="https://mihaly5.github.io/en/loan-calculator.html">
+    <link rel="alternate" hreflang="de" href="https://mihaly5.github.io/de/kreditrechner.html">
+    <link rel="alternate" hreflang="es" href="https://mihaly5.github.io/es/calculadora-prestamos.html">
+    <link rel="alternate" hreflang="x-default" href="https://mihaly5.github.io/en/loan-calculator.html">
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+    <nav>
+        <ul>
+            <li><a href="index.html">Startseite</a></li>
+            <li><a href="zinseszinsrechner.html">Zinseszins</a></li>
+            <li><a href="kreditrechner.html" class="active">Kreditrechner</a></li>
+            <li><a href="black-scholes.html">Black-Scholes</a></li>
+        </ul>
+        <div class="lang-switch"><a href="../hitel.html" hreflang="hu" lang="hu" title="Magyar">HU</a> <a href="../en/loan-calculator.html" hreflang="en" lang="en" title="English">EN</a> <a href="kreditrechner.html" hreflang="de" lang="de" title="Deutsch" class="current" aria-current="page">DE</a> <a href="../es/calculadora-prestamos.html" hreflang="es" lang="es" title="Español">ES</a></div>
+    </nav>
+
+    <div class="container">
+        <h1>Kreditrechner</h1>
+        <p class="subtitle">Wie hoch ist Ihre monatliche Rate? Berechnen Sie es genau.</p>
+
+        <label for="currency">Währung:</label>
+        <select id="currency">
+            <option value="EUR">€ (EUR)</option>
+            <option value="USD">$ (USD)</option>
+            <option value="GBP">£ (GBP)</option>
+            <option value="HUF">Ft (HUF)</option>
+        </select>
+
+        <label for="loan-amount">Kreditbetrag (<span class="cur">€</span>):</label>
+        <input type="text" inputmode="numeric" id="loan-amount" placeholder="z. B. 200 000" oninput="formatNumberInput(this)">
+
+        <label for="interest-rate">Sollzins pro Jahr (%):</label>
+        <input type="number" id="interest-rate" placeholder="z. B. 3,5" min="0" step="any">
+
+        <label for="loan-years">Laufzeit (Jahre):</label>
+        <input type="number" id="loan-years" placeholder="z. B. 25" min="0.1" step="any">
+
+        <button class="calc-btn" onclick="calculateLoan()">Rate berechnen</button>
+
+        <div class="result" id="loan-result" style="display:none;"></div>
+    </div>
+
+    <div class="container seo-content">
+        <h2>Ratgeber: So funktioniert die Kreditrückzahlung</h2>
+
+        <p>Ein Kredit gehört zu den größten finanziellen Entscheidungen im Leben. Ob Baufinanzierung, Ratenkredit oder Autokredit – die Mathematik dahinter ist dieselbe. Dieser Rechner und der folgende Ratgeber helfen Ihnen, Bankangebote zu durchschauen.</p>
+
+        <h3>1. So funktioniert ein Annuitätendarlehen</h3>
+        <p>Die meisten Baufinanzierungen und Ratenkredite sind Annuitätendarlehen: Die Monatsrate bleibt über die gesamte Laufzeit (bzw. die Zinsbindung) gleich und setzt sich aus Zins und Tilgung zusammen. Das macht die Planung einfach, hat aber eine wichtige Folge:</p>
+        <ul>
+            <li><strong>Zu Beginn der Laufzeit:</strong> Ein großer Teil der Rate sind <em>Zinsen</em>, nur der Rest tilgt die Schuld. Bei 200.000 € über 25 Jahre zu 3,5 % beträgt die Rate rund 1.001 €, und 58 % der ersten Rate sind Zinsen.</li>
+            <li><strong>Gegen Ende der Laufzeit:</strong> Das kehrt sich um, und Sie zahlen fast nur noch Tilgung.</li>
+        </ul>
+        <p>Deshalb sinkt die Restschuld anfangs langsamer, als viele erwarten: Im Beispiel haben Sie nach 5 Jahren gut 60.000 € gezahlt, die Restschuld liegt aber noch bei rund 172.600 €.</p>
+        <p><em>Hinweis:</em> In Deutschland wird die Rate oft über die <strong>anfängliche Tilgung</strong> festgelegt (z. B. 2 % pro Jahr), und am Ende der Zinsbindung bleibt eine Restschuld. Dieser Rechner geht dagegen von einer vollständigen Rückzahlung innerhalb der eingegebenen Laufzeit aus.</p>
+
+        <h3>2. Sollzins vs. effektiver Jahreszins</h3>
+        <p>In der Werbung steht oft der Sollzins groß, der effektive Jahreszins dagegen kleiner. Was ist der Unterschied?</p>
+        <ul>
+            <li><strong>Sollzins (früher Nominalzins):</strong> Der Preis für das geliehene Geld selbst. Diesen Zins verwendet der Rechner für die Monatsrate.</li>
+            <li><strong>Effektiver Jahreszins:</strong> Die tatsächlichen jährlichen Kosten. Er enthält zusätzlich Pflichtkosten wie Vermittlungsgebühren oder Kosten für ein vorgeschriebenes Konto und berücksichtigt, dass die Zinsen monatlich verrechnet werden. Schon ohne Zusatzkosten liegt er deshalb leicht über dem Sollzins: 3,5 % Sollzins entsprechen rund 3,56 % effektiv.</li>
+        </ul>
+        <p><strong>Faustregel:</strong> Vergleichen Sie Kredite IMMER anhand des effektiven Jahreszinses – nur er enthält auch die Kosten, die der Sollzins verschweigt.</p>
+
+        <h3>3. Wie viel Kredit kann ich mir leisten?</h3>
+        <p>Vor der Zusage erstellt die Bank eine Haushaltsrechnung: Einnahmen minus Lebenshaltungskosten und bestehende Verpflichtungen. Was übrig bleibt, begrenzt die mögliche Rate.</p>
+        <p>Für Ihre eigene finanzielle Sicherheit gilt als Faustregel: Alle Kreditraten zusammen sollten höchstens etwa <strong>30–35 % des monatlichen Nettohaushaltseinkommens</strong> ausmachen, damit Spielraum für Rücklagen und unerwartete Ausgaben bleibt.</p>
+
+        <h3>4. Zinsbindung: fest oder variabel?</h3>
+        <p>Neben der Laufzeit ist die Zinsbindung die wichtigste Entscheidung:</p>
+        <ul>
+            <li><strong>Feste Zinsbindung (z. B. 10 oder 15 Jahre):</strong> In Deutschland der Normalfall. Die Rate ist für diesen Zeitraum garantiert. Danach muss die Restschuld zu den dann geltenden Zinsen weiterfinanziert werden (Anschlussfinanzierung) – steigen die Zinsen bis dahin, steigt auch die Rate. Bei einer Zinsbindung von mehr als 10 Jahren können Sie den Kredit zehn Jahre nach der Auszahlung mit sechs Monaten Frist kündigen (§ 489 BGB).</li>
+            <li><strong>Variabler Zins (z. B. an den Euribor gekoppelt):</strong> Anfangs oft günstiger und flexibel kündbar, aber riskant: Steigen die Marktzinsen, steigt Ihre Rate sofort mit.</li>
+        </ul>
+
+        <h3>Die Formel hinter dem Rechner</h3>
+        <div class="formula">
+            \[ PMT = P \cdot \frac{r(1+r)^n}{(1+r)^n - 1} \]
+        </div>
+        <p>Dabei ist <em>PMT</em> die Monatsrate, <em>P</em> der Kreditbetrag, <em>r</em> der monatliche Zinssatz (Jahreszins / 12) und <em>n</em> die Anzahl der Monate.</p>
+    
+        <h3>5. Nominalzins vs. Effektivzins &amp; die Falle der unterjährigen Verzinsung</h3>
+        <p>Banken geben Kredite meist mit dem <strong>jährlichen Nominalzins (Sollzins)</strong> \(r_{\text{nom}}\) an und teilen diesen für die Monatsrate durch 12 (\(r = r_{\text{nom}} / 12\)). Durch die monatliche Verrechnung liegt der tatsächliche <strong>effektive Jahreszins (EAR)</strong> stets über dem Nominalzins:</p>
+        <div class="formula">
+            \[ \text{EAR} = \left(1 + \frac{r_{\text{nom}}}{12}\right)^{12} - 1 \]
+        </div>
+        <p>Ein Nominalzins von 7,00 % bei monatlicher Zahlung entspricht beispielsweise einem effektiven Jahreszins von <strong>7,23 %</strong>. Auch die Zinsmethode zählt: Rechnet die Bank nach act/360 (365 Zinstage auf ein 360-Tage-Jahr) statt 30/360, steigen die Zinskosten bei 200.000 € über 25 Jahre zu 3,5 % um rund 1.600 €.</p>
+        <p>Die exakte <strong>Restschuld nach \(k\) Monatsraten</strong> lässt sich analytisch berechnen:</p>
+        <div class="formula">
+            \[ B_k = P \cdot \frac{(1+r)^n - (1+r)^k}{(1+r)^n - 1} \]
+        </div>
+        <p>Da \((1+r)^k\) in den ersten Jahren langsam wächst, spart eine Sondertilgung zu Beginn der Laufzeit deutlich mehr Gesamtzinsen als derselbe Betrag in späteren Jahren.</p>
+
+
+        <div class="related-box">
+            <h3>Passende Ratgeber</h3>
+            <ul>
+                <li><a href="sondertilgung.html">Sondertilgung: Wann lohnt sie sich und wie viel spart sie?</a></li>
+                <li><a href="kreditangebote-vergleichen.html">Kreditangebote richtig vergleichen: effektiver Jahreszins, Gebühren und Zinsbindung</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2025–2026 Alle Rechte vorbehalten. | <a href="index.html">Startseite</a> | <a href="ueber-uns.html">Über uns</a> | <a href="datenschutz.html">Datenschutz</a></p>
+        <p style="font-size:0.8em;">Alle Berechnungen dienen nur der Information und stellen keine Finanz- oder Anlageberatung dar.</p>
+    </footer>
+
+    <script>
+        window.PAGE_CONFIG = {"locale": "de-DE", "currency": "EUR", "t": {"errAmount": "Bitte geben Sie den Kreditbetrag ein.", "errRate": "Bitte geben Sie einen gültigen Zinssatz ein (0 oder eine positive Zahl).", "errYears": "Die Laufzeit muss größer als 0 Jahre sein.", "monthly": "Monatliche Rate", "total": "Gesamtrückzahlung", "interest": "Davon Zinsen", "schedule": "Tilgungsplan (jährlich)", "colYear": "Jahr", "colPaid": "Zahlungen", "colInterest": "Zinsen", "colPrincipal": "Tilgung", "colBalance": "Restschuld", "colTotal": "Summe"}};
+    </script>
+    <script src="../js/calculators.js"></script>
+
+</body>
+</html>

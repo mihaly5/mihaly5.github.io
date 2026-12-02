@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zinseszinsrechner – Sparplan mit Wachstumsdiagramm</title>
+    <meta name="description" content="Zinseszinsrechner mit Diagramm: Startkapital, monatliche Sparrate, Einzahlung am Monatsanfang oder -ende, auch für Teiljahre. Kostenlos und ohne Anmeldung.">
+    <link rel="stylesheet" href="../style.css">
+    <link rel="canonical" href="https://mihaly5.github.io/de/zinseszinsrechner.html">
+    <link rel="alternate" hreflang="hu" href="https://mihaly5.github.io/kamatos.html">
+    <link rel="alternate" hreflang="en" href="https://mihaly5.github.io/en/compound-interest.html">
+    <link rel="alternate" hreflang="de" href="https://mihaly5.github.io/de/zinseszinsrechner.html">
+    <link rel="alternate" hreflang="es" href="https://mihaly5.github.io/es/interes-compuesto.html">
+    <link rel="alternate" hreflang="x-default" href="https://mihaly5.github.io/en/compound-interest.html">
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
+</head>
+<body>
+
+    <nav>
+        <ul>
+            <li><a href="index.html">Startseite</a></li>
+            <li><a href="zinseszinsrechner.html" class="active">Zinseszins</a></li>
+            <li><a href="kreditrechner.html">Kreditrechner</a></li>
+            <li><a href="black-scholes.html">Black-Scholes</a></li>
+        </ul>
+        <div class="lang-switch"><a href="../kamatos.html" hreflang="hu" lang="hu" title="Magyar">HU</a> <a href="../en/compound-interest.html" hreflang="en" lang="en" title="English">EN</a> <a href="zinseszinsrechner.html" hreflang="de" lang="de" title="Deutsch" class="current" aria-current="page">DE</a> <a href="../es/interes-compuesto.html" hreflang="es" lang="es" title="Español">ES</a></div>
+    </nav>
+
+    <div class="container">
+        <h1>Zinseszinsrechner</h1>
+        <p class="subtitle">Planen Sie Ihre finanzielle Zukunft mit professionellen Werkzeugen.</p>
+
+        <label for="currency">Währung:</label>
+        <select id="currency">
+            <option value="EUR">€ (EUR)</option>
+            <option value="USD">$ (USD)</option>
+            <option value="GBP">£ (GBP)</option>
+            <option value="HUF">Ft (HUF)</option>
+        </select>
+
+        <label for="principal">Startkapital (<span class="cur">€</span>):</label>
+        <input type="text" inputmode="numeric" id="principal" placeholder="z. B. 10 000" oninput="formatNumberInput(this)">
+
+        <label for="monthly">Monatliche Sparrate (<span class="cur">€</span>):</label>
+        <input type="text" inputmode="numeric" id="monthly" placeholder="z. B. 200" oninput="formatNumberInput(this)">
+
+        <label for="rate">Nominaler Jahreszins (%):</label>
+        <div class="hint">(bei monatlicher Verzinsung)</div>
+        <input type="number" id="rate" placeholder="z. B. 7" min="0" step="any">
+
+        <label for="years">Anlagedauer (Jahre):</label>
+        <input type="number" id="years" placeholder="z. B. 10" min="0.1" step="any">
+
+        <div class="checkbox-container">
+            <input type="checkbox" id="beginning">
+            <label for="beginning" style="margin:0; cursor:pointer;">Die Einzahlung erfolgt am <strong>Monatsanfang</strong></label>
+        </div>
+
+        <button class="calc-btn" onclick="calculateInterest()">Berechnen &amp; Diagramm anzeigen</button>
+
+        <div class="result" id="result" style="display:none;">
+            <div class="result-final">
+                Voraussichtliches Endkapital:<br>
+                <span id="final-amount" class="final-amount"></span>
+                <p class="result-note">*Nominale Werte, nicht inflationsbereinigt.</p>
+            </div>
+            <div class="summary-grid">
+                <div class="summary-item">
+                    <small>Ihre Einzahlungen</small><br>
+                    <span id="total-invested" class="summary-value highlight-blue"></span>
+                </div>
+                <div class="summary-item">
+                    <small>Zinserträge</small><br>
+                    <span id="total-interest" class="summary-value highlight"></span>
+                </div>
+            </div>
+        </div>
+
+        <div class="chart-container" id="chart-wrapper" style="display:none;">
+            <canvas id="growthChart"></canvas>
+        </div>
+
+        <div class="explanation-box">
+            <h3>Mathematischer Hintergrund</h3>
+            <p>Diagramm und Berechnung berücksichtigen den Einzahlungszeitpunkt und den Zinseszinseffekt.</p>
+
+            <h4>Verwendete Formel:</h4>
+            <p style="font-size: 1.1em; overflow-x: auto;">
+                \[
+                FV = P\left(1+\frac{r}{n}\right)^{nt} + M \frac{\left(1+\frac{r}{n}\right)^{nt}-1}{\frac{r}{n}} \times \left(1+T_{type} \cdot \frac{r}{n}\right)
+                \]
+            </p>
+
+            <h4>Erläuterung:</h4>
+            <ul>
+                <li>\(FV\): Endwert (Endkapital).</li>
+                <li>\(P\): Startkapital.</li>
+                <li>\(M\): Monatliche Sparrate.</li>
+                <li>\(r\): Nominaler Jahreszins als Dezimalzahl (z. B. 0,07).</li>
+                <li>\(n\): Anzahl der Zinsperioden pro Jahr (monatlich = 12).</li>
+                <li>\(t\): Anzahl der Jahre.</li>
+                <li>\(T_{type}\): Zahlungszeitpunkt. Der Wert ist <strong>1</strong> bei Einzahlung am Monatsanfang (vorschüssige Rente) und <strong>0</strong> bei Einzahlung am Monatsende (nachschüssige Rente).</li>
+            </ul>
+
+            <p style="font-size:0.9em; margin-top:10px;"><i>Hinweis: Bei Einzahlung am Monatsanfang erhält der Rentenanteil einen zusätzlichen Faktor \((1+r/n)\), weil jede Einzahlung einen Monat länger verzinst wird.</i></p>
+
+            <hr style="border-color: #334155; margin: 20px 0;">
+
+            <h3>Warum Warten so teuer ist</h3>
+            <p>Viele glauben, wer 10 Jahre später anfängt, hat am Ende nur „etwas“ weniger Geld. Das ist ein Irrtum.</p>
+            <p><strong>Beispiel:</strong> Wer mit 20 Jahren beginnt, monatlich 100 € anzulegen (monatliche Einzahlung, 8 % nominale Jahresrendite), hat mit 60 Jahren rund <strong>349.000 €</strong>.</p>
+            <p>Wer 10 Jahre wartet und denselben Sparplan erst mit 30 startet, hat mit 60 nur rund <strong>149.000 €</strong>.</p>
+            <p>Die 10 Jahre Verzögerung kosten nicht 25 %, sondern <strong>mehr als die Hälfte</strong> des Vermögens! Der Grund: Der Zinseszins entfaltet seine volle Wirkung erst in den letzten Jahren – und genau diese ertragreichsten Jahre gehen durch das Warten verloren.</p>
+        </div>
+    </div>
+
+    <div class="container seo-content">
+        <h2>Finanzwissen: Die Kraft des Zinseszinses</h2>
+
+        <h3>Was ist der Zinseszins?</h3>
+        <p>Beim Zinseszins erhalten Sie Zinsen nicht nur auf Ihr eingezahltes Geld (das Kapital), sondern auch auf die bereits erwirtschafteten Zinsen. So entsteht ein Schneeballeffekt: Je größer Ihr Vermögen wird, desto schneller wächst es weiter.</p>
+
+        <h3>Nominalzins und Realzins</h3>
+        <p>Der Rechner arbeitet mit <strong>nominalen</strong> Werten: Er zeigt den künftigen Geldbetrag als Zahl. Wegen der Inflation können Sie sich mit 10.000 € in 10 oder 20 Jahren jedoch weniger kaufen als heute. Bringt Ihre Geldanlage 7 %, während die Inflation bei 5 % liegt, beträgt der <strong>Realzins</strong> (der tatsächliche Kaufkraftzuwachs) nur rund 2 %.</p>
+
+        <h3>Wann sollte man mit dem Sparen anfangen?</h3>
+        <p>Die Antwort ist einfach: <strong>gestern</strong>. Der zweitbeste Zeitpunkt ist <strong>heute</strong>. Der wichtigste Faktor beim Zinseszins ist nicht die Höhe des Zinses, sondern die <strong>Zeit</strong>. Wer ab 25 monatlich 100 € spart, kann mit 65 mehr haben als jemand, der ab 45 monatlich 500 € spart: Bei 8 % nominaler Jahresrendite sind es rund 349.000 € gegenüber 295.000 € – obwohl der Frühstarter insgesamt nur 48.000 € einzahlt und der Spätstarter 120.000 €. (Unterhalb von etwa 7 % Rendite verschwindet dieser Vorsprung, doch der Frühstarter erhält immer noch ein deutlich größeres Vielfaches seiner Einzahlungen zurück.) Je länger der Anlagezeitraum, desto steiler steigt die Kurve.</p>
+
+        <h3>Häufige Fehler bei der Geldanlage</h3>
+        <ul>
+            <li><strong>Zu spät anfangen:</strong> Viele warten auf „das große Geld“ – dabei lohnt sich der Start schon mit kleinen Beträgen.</li>
+            <li><strong>Kosten ignorieren:</strong> Depotgebühren, Ausgabeaufschläge und laufende Fondskosten schmälern die Rendite Jahr für Jahr.</li>
+            <li><strong>Emotionale Entscheidungen:</strong> Bei Kursrückgängen verkaufen viele Anleger – genau dann, wenn sie investiert bleiben sollten.</li>
+        </ul>
+    
+        <h3>Diskrete vs. stetige Verzinsung &amp; die Fisher-Gleichung</h3>
+        <p>Mit steigender Zinsfrequenz \(n\) (jährlich \(\to\) monatlich \(\to\) täglich \(\to \infty\)) konvergiert der Wachstumsfaktor gegen die in der Finanzmathematik übliche stetige Verzinsung:</p>
+        <div class="formula">
+            \[ \lim_{n \to \infty} \left(1 + \frac{r}{n}\right)^{nt} = e^{rt} \]
+        </div>
+        <p>Der Sprung von jährlicher auf monatliche Verzinsung ist spürbar, während der Unterschied zwischen monatlicher und stetiger Verzinsung gering bleibt (bei \(r = 8\,\%\) ergeben sich effektiv \(8{,}00\,\%\) jährlich, \(8{,}30\,\%\) monatlich und \(8{,}33\,\%\) stetig).</p>
+        <p>Für die exakte Inflationsbereinigung (\(\pi\)) gilt statt der groben Subtraktion \(r_{\text{nom}} - \pi\) die <strong>Fisher-Gleichung</strong>:</p>
+        <div class="formula">
+            \[ r_{\text{real}} = \frac{1 + r_{\text{nom}}}{1 + \pi} - 1 \]
+        </div>
+        <p>Bei hoher Inflation (z. B. \(r_{\text{nom}} = 12\,\%\), \(\pi = 10\,\%\)) beträgt die exakte Realrendite \(1{,}82\,\%\) statt \(2{,}00\,\%\) – ein Unterschied, der sich über Jahrzehnte deutlich auswirkt.</p>
+
+    </div>
+
+    <footer>
+        <p>&copy; 2025–2026 Alle Rechte vorbehalten. | <a href="index.html">Startseite</a> | <a href="ueber-uns.html">Über uns</a> | <a href="datenschutz.html">Datenschutz</a></p>
+        <p style="font-size:0.8em;">Alle Berechnungen dienen nur der Information und stellen keine Finanz- oder Anlageberatung dar.</p>
+    </footer>
+
+    <script>
+        window.PAGE_CONFIG = {"locale": "de-DE", "currency": "EUR", "t": {"errAmounts": "Bitte geben Sie ein Startkapital oder eine monatliche Sparrate ein.", "errRate": "Bitte geben Sie einen gültigen Zinssatz ein (0 oder eine positive Zahl).", "errYears": "Die Anzahl der Jahre muss positiv sein.", "errMonth": "Der Anlagezeitraum muss mindestens 1 Monat betragen.", "start": "Start", "yearN": "Jahr {n}", "yearsFrac": "{n} Jahre", "titleStart": "Anfangsbestand", "titleYearEnd": "Jahresende", "titlePeriodEnd": "Ende des Zeitraums", "dsTotal": "Gesamtvermögen", "dsInvested": "Eigene Einzahlungen"}};
+    </script>
+    <script src="../js/calculators.js"></script>
+
+</body>
+</html>

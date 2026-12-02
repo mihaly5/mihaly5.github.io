@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de Interés Compuesto – Ahorro con gráfico</title>
+    <meta name="description" content="Calculadora de interés compuesto con gráfico: capital inicial, aportación mensual, pago a principio o a final de mes y plazos con fracciones de año. Gratis y sin registro.">
+    <link rel="stylesheet" href="../style.css">
+    <link rel="canonical" href="https://mihaly5.github.io/es/interes-compuesto.html">
+    <link rel="alternate" hreflang="hu" href="https://mihaly5.github.io/kamatos.html">
+    <link rel="alternate" hreflang="en" href="https://mihaly5.github.io/en/compound-interest.html">
+    <link rel="alternate" hreflang="de" href="https://mihaly5.github.io/de/zinseszinsrechner.html">
+    <link rel="alternate" hreflang="es" href="https://mihaly5.github.io/es/interes-compuesto.html">
+    <link rel="alternate" hreflang="x-default" href="https://mihaly5.github.io/en/compound-interest.html">
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
+</head>
+<body>
+
+    <nav>
+        <ul>
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="interes-compuesto.html" class="active">Interés compuesto</a></li>
+            <li><a href="calculadora-prestamos.html">Préstamos</a></li>
+            <li><a href="black-scholes.html">Black-Scholes</a></li>
+        </ul>
+        <div class="lang-switch"><a href="../kamatos.html" hreflang="hu" lang="hu" title="Magyar">HU</a> <a href="../en/compound-interest.html" hreflang="en" lang="en" title="English">EN</a> <a href="../de/zinseszinsrechner.html" hreflang="de" lang="de" title="Deutsch">DE</a> <a href="interes-compuesto.html" hreflang="es" lang="es" title="Español" class="current" aria-current="page">ES</a></div>
+    </nav>
+
+    <div class="container">
+        <h1>Calculadora de Interés Compuesto</h1>
+        <p class="subtitle">Planifica tu futuro financiero con herramientas profesionales.</p>
+
+        <label for="currency">Moneda:</label>
+        <select id="currency">
+            <option value="EUR">€ (EUR)</option>
+            <option value="USD">$ (USD)</option>
+            <option value="GBP">£ (GBP)</option>
+            <option value="HUF">Ft (HUF)</option>
+        </select>
+
+        <label for="principal">Capital inicial (<span class="cur">€</span>):</label>
+        <input type="text" inputmode="numeric" id="principal" placeholder="p. ej. 10 000" oninput="formatNumberInput(this)">
+
+        <label for="monthly">Aportación mensual (<span class="cur">€</span>):</label>
+        <input type="text" inputmode="numeric" id="monthly" placeholder="p. ej. 200" oninput="formatNumberInput(this)">
+
+        <label for="rate">Tipo de interés nominal anual (%):</label>
+        <div class="hint">(con capitalización mensual)</div>
+        <input type="number" id="rate" placeholder="p. ej. 7" min="0" step="any">
+
+        <label for="years">Plazo (años):</label>
+        <input type="number" id="years" placeholder="p. ej. 10" min="0.1" step="any">
+
+        <div class="checkbox-container">
+            <input type="checkbox" id="beginning">
+            <label for="beginning" style="margin:0; cursor:pointer;">La aportación se hace a <strong>principio</strong> de mes</label>
+        </div>
+
+        <button class="calc-btn" onclick="calculateInterest()">Calcular y ver gráfico</button>
+
+        <div class="result" id="result" style="display:none;">
+            <div class="result-final">
+                Capital final estimado:<br>
+                <span id="final-amount" class="final-amount"></span>
+                <p class="result-note">*Valores nominales, sin ajustar por inflación.</p>
+            </div>
+            <div class="summary-grid">
+                <div class="summary-item">
+                    <small>Tus aportaciones</small><br>
+                    <span id="total-invested" class="summary-value highlight-blue"></span>
+                </div>
+                <div class="summary-item">
+                    <small>Intereses generados</small><br>
+                    <span id="total-interest" class="summary-value highlight"></span>
+                </div>
+            </div>
+        </div>
+
+        <div class="chart-container" id="chart-wrapper" style="display:none;">
+            <canvas id="growthChart"></canvas>
+        </div>
+
+        <div class="explanation-box">
+            <h3>Las matemáticas detrás del cálculo</h3>
+            <p>El gráfico y el cálculo tienen en cuenta el momento de cada aportación y el efecto del interés compuesto.</p>
+
+            <h4>Fórmula utilizada:</h4>
+            <p style="font-size: 1.1em; overflow-x: auto;">
+                \[
+                FV = P\left(1+\frac{r}{n}\right)^{nt} + M \frac{\left(1+\frac{r}{n}\right)^{nt}-1}{\frac{r}{n}} \times \left(1+T_{type} \cdot \frac{r}{n}\right)
+                \]
+            </p>
+
+            <h4>Donde:</h4>
+            <ul>
+                <li>\(FV\): Valor futuro (capital final).</li>
+                <li>\(P\): Capital inicial.</li>
+                <li>\(M\): Aportación mensual.</li>
+                <li>\(r\): Tipo de interés nominal anual en forma decimal (p. ej. 0,07).</li>
+                <li>\(n\): Número de capitalizaciones al año (mensual = 12).</li>
+                <li>\(t\): Número de años.</li>
+                <li>\(T_{type}\): Momento del pago. Vale <strong>1</strong> si aportas a principio de mes (renta prepagable) y <strong>0</strong> si aportas a final de mes (renta pospagable).</li>
+            </ul>
+
+            <p style="font-size:0.9em; margin-top:10px;"><i>Nota: Si las aportaciones se hacen a principio de mes, la parte de la renta se multiplica además por \((1+r/n)\), porque cada aportación genera intereses durante un mes más.</i></p>
+
+            <hr style="border-color: #334155; margin: 20px 0;">
+
+            <h3>Por qué esperar sale tan caro</h3>
+            <p>Mucha gente cree que, si empieza 10 años más tarde, tendrá solo «un poco» menos de dinero. Es un error.</p>
+            <p><strong>Ejemplo:</strong> Si a los 20 años empiezas a invertir 100 € al mes (aportación mensual y rentabilidad nominal anual del 8 %), a los 60 tendrás unos <strong>349.000 €</strong>.</p>
+            <p>Si esperas 10 años y empiezas el mismo plan a los 30, a los 60 tendrás solo unos <strong>149.000 €</strong>.</p>
+            <p>Retrasarte 10 años no reduce tu dinero un 25 %, sino <strong>más de la mitad</strong>. El motivo es que el interés compuesto despega de verdad en los últimos años, y al empezar tarde pierdes precisamente esos años, los más rentables.</p>
+        </div>
+    </div>
+
+    <div class="container seo-content">
+        <h2>Finanzas básicas: el poder del interés compuesto</h2>
+
+        <h3>¿Qué es el interés compuesto?</h3>
+        <p>Con el interés compuesto no solo cobras intereses sobre el dinero que has aportado (el capital), sino también sobre los intereses que ya has generado. Así se produce un efecto bola de nieve: cuanto más crece tu patrimonio, más rápido genera dinero nuevo.</p>
+
+        <h3>Interés nominal e interés real</h3>
+        <p>Esta calculadora trabaja con valores <strong>nominales</strong>: muestra la cantidad futura de dinero como cifra. Sin embargo, por la inflación, con 10.000 € dentro de 10 o 20 años podrás comprar menos que hoy. Si tu inversión rinde un 7 % y la inflación es del 5 %, tu <strong>rentabilidad real</strong> (el aumento efectivo de poder adquisitivo) es solo de alrededor del 2 %.</p>
+
+        <h3>¿Cuándo conviene empezar a ahorrar?</h3>
+        <p>La respuesta es sencilla: <strong>ayer</strong>. El segundo mejor momento es <strong>hoy</strong>. El factor más importante del interés compuesto no es el tipo de interés, sino el <strong>tiempo</strong>. Ahorrar 100 € al mes desde los 25 años puede valer más a los 65 que ahorrar 500 € al mes desde los 45: con una rentabilidad nominal del 8 % anual son unos 349.000 € frente a 295.000 €, aunque quien empieza pronto aporta solo 48.000 € en total y quien empieza tarde, 120.000 €. (Por debajo de un 7 % de rentabilidad, aproximadamente, esta ventaja desaparece, pero quien empieza pronto sigue recuperando un múltiplo mucho mayor de lo que aportó.) Cuanto más largo es el plazo, más empinada es la curva.</p>
+
+        <h3>Errores habituales al invertir</h3>
+        <ul>
+            <li><strong>Empezar demasiado tarde:</strong> Mucha gente espera a tener «mucho dinero», pero merece la pena empezar incluso con poco.</li>
+            <li><strong>Ignorar los costes:</strong> Las comisiones de custodia y de gestión de los fondos reducen la rentabilidad año tras año.</li>
+            <li><strong>Decisiones emocionales:</strong> Cuando la bolsa cae, muchos inversores venden, justo cuando deberían mantenerse invertidos.</li>
+        </ul>
+    
+        <h3>Capitalización discreta frente a continua y la ecuación de Fisher</h3>
+        <p>A medida que aumenta la frecuencia de capitalización \(n\) (anual \(\to\) mensual \(\to\) diaria \(\to \infty\)), el factor de crecimiento converge al límite exponencial continuo utilizado en finanzas cuantitativas:</p>
+        <div class="formula">
+            \[ \lim_{n \to \infty} \left(1 + \frac{r}{n}\right)^{nt} = e^{rt} \]
+        </div>
+        <p>En la práctica, pasar de capitalización anual a mensual se nota con claridad, mientras que la diferencia entre mensual y continua es mucho menor (con \(r = 8\,\%\), el rendimiento efectivo es \(8{,}00\,\%\) anual, \(8{,}30\,\%\) mensual y \(8{,}33\,\%\) continuo).</p>
+        <p>Para ajustar con precisión el rendimiento nominal a la inflación \(\pi\), se emplea la <strong>ecuación de Fisher</strong> exacta en lugar de la resta aproximada \(r_{\text{nom}} - \pi\):</p>
+        <div class="formula">
+            \[ r_{\text{real}} = \frac{1 + r_{\text{nom}}}{1 + \pi} - 1 \]
+        </div>
+        <p>Con inflación elevada (por ejemplo, \(r_{\text{nom}} = 12\,\%\) y \(\pi = 10\,\%\)), el rendimiento real exacto es del \(1{,}82\,\%\) y no del \(2{,}00\,\%\), una brecha relevante en horizontes largos.</p>
+
+    </div>
+
+    <footer>
+        <p>&copy; 2025–2026 Todos los derechos reservados. | <a href="index.html">Inicio</a> | <a href="acerca-de.html">Acerca de</a> | <a href="privacidad.html">Privacidad</a></p>
+        <p style="font-size:0.8em;">Los cálculos son orientativos, con fines educativos e informativos, y no constituyen asesoramiento financiero.</p>
+    </footer>
+
+    <script>
+        window.PAGE_CONFIG = {"locale": "es-ES", "currency": "EUR", "t": {"errAmounts": "Introduce un capital inicial o una aportación mensual.", "errRate": "Introduce un tipo de interés válido (0 o un número positivo).", "errYears": "El número de años debe ser positivo.", "errMonth": "El plazo debe ser de al menos 1 mes.", "start": "Inicio", "yearN": "Año {n}", "yearsFrac": "{n} años", "titleStart": "saldo inicial", "titleYearEnd": "fin de año", "titlePeriodEnd": "fin del plazo", "dsTotal": "Patrimonio total", "dsInvested": "Tus aportaciones"}};
+    </script>
+    <script src="../js/calculators.js"></script>
+
+</body>
+</html>

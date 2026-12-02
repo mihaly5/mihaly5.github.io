@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cómo comparar ofertas de préstamo: TIN, TAE, comisiones y bonificaciones</title>
+    <meta name="description" content="Por qué el TIN por sí solo engaña, qué incluye la TAE, cuándo una hipoteca bonificada sale más cara y qué revisar al comparar dos ofertas, con un ejemplo calculado.">
+    <link rel="stylesheet" href="../style.css">
+    <link rel="canonical" href="https://mihaly5.github.io/es/comparar-prestamos.html">
+    <link rel="alternate" hreflang="hu" href="https://mihaly5.github.io/hitelajanlatok-osszehasonlitasa.html">
+    <link rel="alternate" hreflang="en" href="https://mihaly5.github.io/en/compare-loan-offers.html">
+    <link rel="alternate" hreflang="de" href="https://mihaly5.github.io/de/kreditangebote-vergleichen.html">
+    <link rel="alternate" hreflang="es" href="https://mihaly5.github.io/es/comparar-prestamos.html">
+    <link rel="alternate" hreflang="x-default" href="https://mihaly5.github.io/en/compare-loan-offers.html">
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+    <nav>
+        <ul>
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="interes-compuesto.html">Interés compuesto</a></li>
+            <li><a href="calculadora-prestamos.html">Préstamos</a></li>
+            <li><a href="black-scholes.html">Black-Scholes</a></li>
+        </ul>
+        <div class="lang-switch"><a href="../hitelajanlatok-osszehasonlitasa.html" hreflang="hu" lang="hu" title="Magyar">HU</a> <a href="../en/compare-loan-offers.html" hreflang="en" lang="en" title="English">EN</a> <a href="../de/kreditangebote-vergleichen.html" hreflang="de" lang="de" title="Deutsch">DE</a> <a href="comparar-prestamos.html" hreflang="es" lang="es" title="Español" class="current" aria-current="page">ES</a></div>
+    </nav>
+
+    <div class="container seo-content">
+        <h1>Cómo comparar ofertas de préstamo: TIN, TAE, comisiones y bonificaciones</h1>
+        <p><em>Última revisión: 2 de diciembre de 2026</em></p>
+
+        <p>Dos ofertas con un tipo casi igual pueden costar cantidades muy distintas. Las comisiones, los productos vinculados y el tiempo que de verdad mantengas el préstamo cambian el precio real. Esta guía muestra, con un ejemplo calculado, cómo comparar ofertas correctamente.</p>
+
+        <h2>TIN frente a TAE</h2>
+        <p>El <strong>TIN</strong> determina tu cuota. La <strong>TAE</strong> incluye además las comisiones y gastos obligatorios y tiene en cuenta la frecuencia de los pagos, por eso es la mejor cifra para comparar. En fórmula, es el tipo \(X\) con el que las cuotas \(C_k\) descontadas igualan lo que recibes realmente (préstamo \(P\) menos gastos iniciales \(G\)):</p>
+        <div class="formula">
+            \[ P - G = \sum_{k=1}^{n} \frac{C_k}{(1+X)^{k/12}} \]
+        </div>
+        <p>En las hipotecas a tipo variable, la TAE (TAE variable) se calcula suponiendo que el índice de referencia se mantiene en su valor actual durante todo el plazo, así que es solo una foto del momento.</p>
+
+        <h2>Ejemplo calculado: ¿compensa la hipoteca bonificada?</h2>
+        <p>Dos ofertas para una hipoteca de 200.000 € a 25 años:</p>
+        <div class="table-scroll">
+        <table class="data-table">
+            <thead><tr><th></th><th>Oferta A (bonificada)</th><th>Oferta B (sin bonificar)</th></tr></thead>
+            <tbody>
+                <tr><td>TIN</td><td>2,60 %</td><td>3,10 %</td></tr>
+                <tr><td>Productos obligatorios</td><td>seguros de vida y hogar, 650 €/año</td><td>ninguno</td></tr>
+                <tr><td>Cuota mensual</td><td>907,34 € + 54,17 € de seguros</td><td>958,86 €</td></tr>
+                <tr><td>Coste efectivo anual</td><td>3,17 %</td><td>3,14 %</td></tr>
+                <tr><td>Intereses + seguros en 25 años</td><td>88.452 €</td><td>87.657 €</td></tr>
+            </tbody>
+        </table>
+        </div>
+        <p>La oferta A tiene un TIN medio punto más bajo, pero los seguros vinculados se comen el descuento: en total cuesta unos <strong>800 € más</strong>. Sin los seguros, A costaría 72.202 € y sería claramente mejor. Una bonificación solo compensa si los productos cuestan menos de lo que ahorra el descuento, o si los ibas a contratar de todos modos. Y recuerda: si cancelas un producto, el TIN sube.</p>
+
+        <h2>Qué revisar además del tipo</h2>
+        <ul>
+            <li><strong>Tipo fijo, variable o mixto:</strong> compara ofertas del mismo tipo; en las variables, fíjate en el diferencial sobre el Euríbor.</li>
+            <li><strong>Comisiones:</strong> de apertura, por amortización anticipada (consulta la <a href="amortizacion-anticipada.html">guía de amortización anticipada</a>) y por subrogación.</li>
+            <li><strong>Productos vinculados:</strong> nómina, seguros, planes de pensiones o tarjetas. Calcula cuánto cuestan y si los necesitas.</li>
+            <li><strong>Tasa de esfuerzo:</strong> asegúrate de que la cuota (más los seguros) no supere el 30–35 % de tus ingresos netos.</li>
+            <li><strong>Coste en tu horizonte real:</strong> compara el coste total en los años que de verdad vas a mantener la hipoteca.</li>
+        </ul>
+
+        <h2>Usa la FEIN</h2>
+        <p>Antes de firmar, el banco debe entregarte la <strong>FEIN</strong> (Ficha Europea de Información Normalizada) y la <strong>FiAE</strong> (Ficha de Advertencias Estandarizadas). La FEIN muestra el TIN, la TAE, las comisiones y el importe total a devolver con el mismo formato en todos los bancos: ponerlas una junto a otra es la forma más sencilla de comparar.</p>
+
+        <div class="related-box">
+            <h3>Relacionado</h3>
+            <ul>
+                <li><a href="calculadora-prestamos.html">Calculadora de préstamos con cuadro de amortización</a></li>
+                <li><a href="amortizacion-anticipada.html">Amortización anticipada: ¿reducir plazo o reducir cuota?</a></li>
+            </ul>
+        </div>
+
+        <h3>Fuentes</h3>
+        <ul>
+            <li><a href="https://eur-lex.europa.eu/eli/dir/2014/17/oj" target="_blank" rel="noopener">Directiva 2014/17/UE (crédito inmobiliario), anexo I – cálculo de la TAE y FEIN</a></li>
+            <li><a href="https://clientebancario.bde.es/pcb/es/menu-horizontal/podemosayudarte/comisiones/comisionesproductosbancarios/compensacion-o-comision-por-reembolso-o-amortizacion-anticipada-total-o-parcial.html" target="_blank" rel="noopener">Banco de España – Comisiones por amortización anticipada</a></li>
+        </ul>
+        <p style="font-size:0.9em;">Todas las cifras se han calculado con una simulación mes a mes. Esta guía es meramente informativa y no constituye asesoramiento financiero.</p>
+    </div>
+
+    <footer>
+        <p>&copy; 2025–2026 Todos los derechos reservados. | <a href="index.html">Inicio</a> | <a href="acerca-de.html">Acerca de</a> | <a href="privacidad.html">Privacidad</a></p>
+        <p style="font-size:0.8em;">Los cálculos son orientativos, con fines educativos e informativos, y no constituyen asesoramiento financiero.</p>
+    </footer>
+
+</body>
+</html>

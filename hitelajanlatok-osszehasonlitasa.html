@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hitelajánlatok összehasonlítása: THM, díjak és kötelező termékek – kiszámolt példával</title>
+    <meta name="description" content="Miért félrevezető önmagában a kamat, mit tartalmaz a THM, mikor drágább az alacsonyabb kamatú hitel, és mit nézz meg két lakáshitel-ajánlat összevetésekor.">
+    <link rel="stylesheet" href="style.css">
+    <link rel="canonical" href="https://mihaly5.github.io/hitelajanlatok-osszehasonlitasa.html">
+    <link rel="alternate" hreflang="hu" href="https://mihaly5.github.io/hitelajanlatok-osszehasonlitasa.html">
+    <link rel="alternate" hreflang="en" href="https://mihaly5.github.io/en/compare-loan-offers.html">
+    <link rel="alternate" hreflang="de" href="https://mihaly5.github.io/de/kreditangebote-vergleichen.html">
+    <link rel="alternate" hreflang="es" href="https://mihaly5.github.io/es/comparar-prestamos.html">
+    <link rel="alternate" hreflang="x-default" href="https://mihaly5.github.io/en/compare-loan-offers.html">
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+    <nav>
+        <ul>
+            <li><a href="index.html">Főoldal</a></li>
+            <li><a href="kamatos.html">Kamatos kamat</a></li>
+            <li><a href="hitel.html">Hitelkalkulátor</a></li>
+            <li><a href="black_scholes.html">Black-Scholes</a></li>
+        </ul>
+        <div class="lang-switch"><a href="hitelajanlatok-osszehasonlitasa.html" hreflang="hu" lang="hu" title="Magyar" class="current" aria-current="page">HU</a> <a href="en/compare-loan-offers.html" hreflang="en" lang="en" title="English">EN</a> <a href="de/kreditangebote-vergleichen.html" hreflang="de" lang="de" title="Deutsch">DE</a> <a href="es/comparar-prestamos.html" hreflang="es" lang="es" title="Español">ES</a></div>
+    </nav>
+
+    <div class="container seo-content">
+        <h1>Hitelajánlatok összehasonlítása: THM, díjak és kötelező termékek</h1>
+        <p><em>Utoljára ellenőrizve: 2026. december 2.</em></p>
+
+        <p>Két, szinte azonos kamatú ajánlat teljes költsége nagyon különböző lehet. A folyósítási díj, a kötelező számlacsomag vagy biztosítás és az, hogy valójában meddig tartod meg a hitelt, mind befolyásolja a valódi árat. Ez az útmutató egy végigszámolt példán mutatja meg, hogyan érdemes összevetni az ajánlatokat.</p>
+
+        <h2>Kamat vs. THM</h2>
+        <p>Az <strong>ügyleti kamat</strong> határozza meg a havi törlesztőt. A <strong>THM</strong> (teljes hiteldíj mutató) ezen felül a kötelező díjakat és költségeket is tartalmazza – például a folyósítási díjat vagy a kötelezően előírt számlavezetést –, és évesített, effektív mutató. Ezért hitelek összehasonlításakor mindig a THM a jobb kiindulópont.</p>
+        <p>Képlettel: a THM az a kamatláb, amellyel a havi törlesztők (\(R_k\)) jelenértéke megegyezik a ténylegesen kézhez kapott összeggel (hitelösszeg \(H\) mínusz az előre fizetett díjak \(D\)):</p>
+        <div class="formula">
+            \[ H - D = \sum_{k=1}^{n} \frac{R_k}{(1+\text{THM})^{k/12}} \]
+        </div>
+
+        <h2>Kiszámolt példa: az alacsonyabb kamat nem mindig olcsóbb</h2>
+        <p>Két ajánlat egy 20 millió forintos, 20 éves lakáshitelre:</p>
+        <div class="table-scroll">
+        <table class="data-table">
+            <thead><tr><th></th><th>„A” ajánlat</th><th>„B” ajánlat</th></tr></thead>
+            <tbody>
+                <tr><td>Ügyleti kamat</td><td>5,9%</td><td>6,2%</td></tr>
+                <tr><td>Folyósítási díj</td><td>1,5% (300 000 Ft)</td><td>0 Ft</td></tr>
+                <tr><td>Kötelező számlacsomag</td><td>3 000 Ft/hó</td><td>–</td></tr>
+                <tr><td>Havi törlesztő</td><td>142 135 Ft + 3 000 Ft</td><td>145 603 Ft</td></tr>
+                <tr><td>THM</td><td>6,54%</td><td>6,38%</td></tr>
+                <tr><td>Kamat + díjak 20 év alatt</td><td>15 132 351 Ft</td><td>14 944 811 Ft</td></tr>
+            </tbody>
+        </table>
+        </div>
+        <p>Az „A” ajánlat kamata alacsonyabb, a díjak miatt mégis drágább: a THM-je magasabb, és 20 év alatt kb. <strong>188 000 Ft-tal többe kerül</strong>. Ha 5 év után kiváltanád a hitelt, a különbség akkor is kb. 188 000 Ft lenne a „B” javára, mert a folyósítási díjat az elején egy összegben fizetted ki.</p>
+
+        <h2>Mit nézz meg a kamaton kívül?</h2>
+        <ul>
+            <li><strong>Kamatperiódus:</strong> csak azonos kamatperiódusú ajánlatokat hasonlíts össze. A rövidebb kamatperiódus kockázatosabb, és a JTM-szabály miatt kisebb hitelösszeget is enged – lásd a <a href="hitel.html">hitelkalkulátor</a> útmutatóját.</li>
+            <li><strong>Egyszeri díjak:</strong> folyósítási díj, értékbecslés, közjegyzői díj.</li>
+            <li><strong>Kötelező termékek:</strong> számlacsomag, jövedelem-átutalási feltétel, élet- vagy vagyonbiztosítás. Számold ki, mennyibe kerülnek, és megvennéd-e őket enélkül is.</li>
+            <li><strong>Előtörlesztési feltételek:</strong> a díj mértéke és a díjmentes lehetőségek – lásd az <a href="elotorlesztes.html">előtörlesztési útmutatót</a>.</li>
+            <li><strong>Minősített Fogyasztóbarát Lakáshitel:</strong> az MNB minősítésével ellátott termékeknél egységesebbek a feltételek, és az előtörlesztési díj legfeljebb 1%, így könnyebb összehasonlítani őket.</li>
+        </ul>
+
+        <h2>Használd a hivatalos adatlapot</h2>
+        <p>Lakáshitel-ajánlathoz a bank <strong>ESIS</strong> adatlapot (Európai Standardizált Információs Adatlap) ad, amely minden banknál azonos szerkezetben mutatja a kamatot, a THM-et, a díjakat és a teljes visszafizetendő összeget. Két ajánlatot ezek egymás mellé tételével a legkönnyebb összevetni.</p>
+
+        <div class="related-box">
+            <h3>Kapcsolódó</h3>
+            <ul>
+                <li><a href="hitel.html">Hitelkalkulátor törlesztési ütemtervvel</a></li>
+                <li><a href="elotorlesztes.html">Előtörlesztés: mikor éri meg, és mennyit spórolhatsz vele?</a></li>
+            </ul>
+        </div>
+
+        <h3>Források</h3>
+        <ul>
+            <li><a href="https://eur-lex.europa.eu/eli/dir/2014/17/oj" target="_blank" rel="noopener">2014/17/EU irányelv (jelzáloghitel-irányelv), I. melléklet – a THM számítása és az ESIS</a></li>
+            <li><a href="https://tudastar.money.hu/fogalom/elotorlesztes/" target="_blank" rel="noopener">Money.hu Tudástár – Előtörlesztés (MFL díjplafon)</a></li>
+        </ul>
+        <p style="font-size:0.9em;">Minden számot hónapról hónapra futó szimulációval számoltunk. Az útmutató tájékoztató jellegű, nem minősül pénzügyi tanácsadásnak.</p>
+    </div>
+
+    <footer>
+        <p>&copy; 2025–2026 Minden jog fenntartva. | <a href="index.html">Főoldal</a> | <a href="rolunk.html">Rólunk</a> | <a href="privacy.html">Adatvédelem</a></p>
+        <p style="font-size:0.8em;">Az oldalon található számítások tájékoztató jellegűek, nem minősülnek pénzügyi tanácsadásnak.</p>
+    </footer>
+
+</body>
+</html>

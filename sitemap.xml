@@ -1,0 +1,260 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://mihaly5.github.io/</loc>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://mihaly5.github.io/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mihaly5.github.io/en/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mihaly5.github.io/de/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mihaly5.github.io/es/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mihaly5.github.io/en/"/>
+  </url>
+  <url>
+    <loc>https://mihaly5.github.io/en/</loc>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://mihaly5.github.io/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mihaly5.github.io/en/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mihaly5.github.io/de/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mihaly5.github.io/es/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mihaly5.github.io/en/"/>
+  </url>
+  <url>
+    <loc>https://mihaly5.github.io/de/</loc>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://mihaly5.github.io/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mihaly5.github.io/en/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mihaly5.github.io/de/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mihaly5.github.io/es/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mihaly5.github.io/en/"/>
+  </url>
+  <url>
+    <loc>https://mihaly5.github.io/es/</loc>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://mihaly5.github.io/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mihaly5.github.io/en/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mihaly5.github.io/de/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mihaly5.github.io/es/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mihaly5.github.io/en/"/>
+  </url>
+  <url>
+    <loc>https://mihaly5.github.io/kamatos.html</loc>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://mihaly5.github.io/kamatos.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mihaly5.github.io/en/compound-interest.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mihaly5.github.io/de/zinseszinsrechner.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mihaly5.github.io/es/interes-compuesto.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mihaly5.github.io/en/compound-interest.html"/>
+  </url>
+  <url>
+    <loc>https://mihaly5.github.io/en/compound-interest.html</loc>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://mihaly5.github.io/kamatos.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mihaly5.github.io/en/compound-interest.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mihaly5.github.io/de/zinseszinsrechner.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mihaly5.github.io/es/interes-compuesto.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mihaly5.github.io/en/compound-interest.html"/>
+  </url>
+  <url>
+    <loc>https://mihaly5.github.io/de/zinseszinsrechner.html</loc>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://mihaly5.github.io/kamatos.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mihaly5.github.io/en/compound-interest.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mihaly5.github.io/de/zinseszinsrechner.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mihaly5.github.io/es/interes-compuesto.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mihaly5.github.io/en/compound-interest.html"/>
+  </url>
+  <url>
+    <loc>https://mihaly5.github.io/es/interes-compuesto.html</loc>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://mihaly5.github.io/kamatos.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mihaly5.github.io/en/compound-interest.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mihaly5.github.io/de/zinseszinsrechner.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mihaly5.github.io/es/interes-compuesto.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mihaly5.github.io/en/compound-interest.html"/>
+  </url>
+  <url>
+    <loc>https://mihaly5.github.io/hitel.html</loc>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://mihaly5.github.io/hitel.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mihaly5.github.io/en/loan-calculator.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mihaly5.github.io/de/kreditrechner.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mihaly5.github.io/es/calculadora-prestamos.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mihaly5.github.io/en/loan-calculator.html"/>
+  </url>
+  <url>
+    <loc>https://mihaly5.github.io/en/loan-calculator.html</loc>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://mihaly5.github.io/hitel.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mihaly5.github.io/en/loan-calculator.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mihaly5.github.io/de/kreditrechner.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mihaly5.github.io/es/calculadora-prestamos.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mihaly5.github.io/en/loan-calculator.html"/>
+  </url>
+  <url>
+    <loc>https://mihaly5.github.io/de/kreditrechner.html</loc>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://mihaly5.github.io/hitel.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mihaly5.github.io/en/loan-calculator.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mihaly5.github.io/de/kreditrechner.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mihaly5.github.io/es/calculadora-prestamos.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mihaly5.github.io/en/loan-calculator.html"/>
+  </url>
+  <url>
+    <loc>https://mihaly5.github.io/es/calculadora-prestamos.html</loc>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://mihaly5.github.io/hitel.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mihaly5.github.io/en/loan-calculator.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mihaly5.github.io/de/kreditrechner.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mihaly5.github.io/es/calculadora-prestamos.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mihaly5.github.io/en/loan-calculator.html"/>
+  </url>
+  <url>
+    <loc>https://mihaly5.github.io/black_scholes.html</loc>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://mihaly5.github.io/black_scholes.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mihaly5.github.io/en/black-scholes.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mihaly5.github.io/de/black-scholes.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mihaly5.github.io/es/black-scholes.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mihaly5.github.io/en/black-scholes.html"/>
+  </url>
+  <url>
+    <loc>https://mihaly5.github.io/en/black-scholes.html</loc>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://mihaly5.github.io/black_scholes.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mihaly5.github.io/en/black-scholes.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mihaly5.github.io/de/black-scholes.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mihaly5.github.io/es/black-scholes.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mihaly5.github.io/en/black-scholes.html"/>
+  </url>
+  <url>
+    <loc>https://mihaly5.github.io/de/black-scholes.html</loc>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://mihaly5.github.io/black_scholes.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mihaly5.github.io/en/black-scholes.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mihaly5.github.io/de/black-scholes.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mihaly5.github.io/es/black-scholes.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mihaly5.github.io/en/black-scholes.html"/>
+  </url>
+  <url>
+    <loc>https://mihaly5.github.io/es/black-scholes.html</loc>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://mihaly5.github.io/black_scholes.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mihaly5.github.io/en/black-scholes.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mihaly5.github.io/de/black-scholes.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mihaly5.github.io/es/black-scholes.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mihaly5.github.io/en/black-scholes.html"/>
+  </url>
+  <url>
+    <loc>https://mihaly5.github.io/privacy.html</loc>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://mihaly5.github.io/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mihaly5.github.io/en/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mihaly5.github.io/de/datenschutz.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mihaly5.github.io/es/privacidad.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mihaly5.github.io/en/privacy.html"/>
+  </url>
+  <url>
+    <loc>https://mihaly5.github.io/en/privacy.html</loc>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://mihaly5.github.io/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mihaly5.github.io/en/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mihaly5.github.io/de/datenschutz.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mihaly5.github.io/es/privacidad.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mihaly5.github.io/en/privacy.html"/>
+  </url>
+  <url>
+    <loc>https://mihaly5.github.io/de/datenschutz.html</loc>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://mihaly5.github.io/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mihaly5.github.io/en/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mihaly5.github.io/de/datenschutz.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mihaly5.github.io/es/privacidad.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mihaly5.github.io/en/privacy.html"/>
+  </url>
+  <url>
+    <loc>https://mihaly5.github.io/es/privacidad.html</loc>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://mihaly5.github.io/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mihaly5.github.io/en/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mihaly5.github.io/de/datenschutz.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mihaly5.github.io/es/privacidad.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mihaly5.github.io/en/privacy.html"/>
+  </url>
+  <url>
+    <loc>https://mihaly5.github.io/rolunk.html</loc>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://mihaly5.github.io/rolunk.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mihaly5.github.io/en/about.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mihaly5.github.io/de/ueber-uns.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mihaly5.github.io/es/acerca-de.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mihaly5.github.io/en/about.html"/>
+  </url>
+  <url>
+    <loc>https://mihaly5.github.io/en/about.html</loc>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://mihaly5.github.io/rolunk.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mihaly5.github.io/en/about.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mihaly5.github.io/de/ueber-uns.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mihaly5.github.io/es/acerca-de.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mihaly5.github.io/en/about.html"/>
+  </url>
+  <url>
+    <loc>https://mihaly5.github.io/de/ueber-uns.html</loc>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://mihaly5.github.io/rolunk.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mihaly5.github.io/en/about.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mihaly5.github.io/de/ueber-uns.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mihaly5.github.io/es/acerca-de.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mihaly5.github.io/en/about.html"/>
+  </url>
+  <url>
+    <loc>https://mihaly5.github.io/es/acerca-de.html</loc>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://mihaly5.github.io/rolunk.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mihaly5.github.io/en/about.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mihaly5.github.io/de/ueber-uns.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mihaly5.github.io/es/acerca-de.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mihaly5.github.io/en/about.html"/>
+  </url>
+  <url>
+    <loc>https://mihaly5.github.io/elotorlesztes.html</loc>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://mihaly5.github.io/elotorlesztes.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mihaly5.github.io/en/extra-repayments.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mihaly5.github.io/de/sondertilgung.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mihaly5.github.io/es/amortizacion-anticipada.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mihaly5.github.io/en/extra-repayments.html"/>
+  </url>
+  <url>
+    <loc>https://mihaly5.github.io/en/extra-repayments.html</loc>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://mihaly5.github.io/elotorlesztes.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mihaly5.github.io/en/extra-repayments.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mihaly5.github.io/de/sondertilgung.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mihaly5.github.io/es/amortizacion-anticipada.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mihaly5.github.io/en/extra-repayments.html"/>
+  </url>
+  <url>
+    <loc>https://mihaly5.github.io/de/sondertilgung.html</loc>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://mihaly5.github.io/elotorlesztes.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mihaly5.github.io/en/extra-repayments.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mihaly5.github.io/de/sondertilgung.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mihaly5.github.io/es/amortizacion-anticipada.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mihaly5.github.io/en/extra-repayments.html"/>
+  </url>
+  <url>
+    <loc>https://mihaly5.github.io/es/amortizacion-anticipada.html</loc>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://mihaly5.github.io/elotorlesztes.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mihaly5.github.io/en/extra-repayments.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mihaly5.github.io/de/sondertilgung.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mihaly5.github.io/es/amortizacion-anticipada.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mihaly5.github.io/en/extra-repayments.html"/>
+  </url>
+  <url>
+    <loc>https://mihaly5.github.io/hitelajanlatok-osszehasonlitasa.html</loc>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://mihaly5.github.io/hitelajanlatok-osszehasonlitasa.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mihaly5.github.io/en/compare-loan-offers.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mihaly5.github.io/de/kreditangebote-vergleichen.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mihaly5.github.io/es/comparar-prestamos.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mihaly5.github.io/en/compare-loan-offers.html"/>
+  </url>
+  <url>
+    <loc>https://mihaly5.github.io/en/compare-loan-offers.html</loc>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://mihaly5.github.io/hitelajanlatok-osszehasonlitasa.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mihaly5.github.io/en/compare-loan-offers.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mihaly5.github.io/de/kreditangebote-vergleichen.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mihaly5.github.io/es/comparar-prestamos.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mihaly5.github.io/en/compare-loan-offers.html"/>
+  </url>
+  <url>
+    <loc>https://mihaly5.github.io/de/kreditangebote-vergleichen.html</loc>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://mihaly5.github.io/hitelajanlatok-osszehasonlitasa.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mihaly5.github.io/en/compare-loan-offers.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mihaly5.github.io/de/kreditangebote-vergleichen.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mihaly5.github.io/es/comparar-prestamos.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mihaly5.github.io/en/compare-loan-offers.html"/>
+  </url>
+  <url>
+    <loc>https://mihaly5.github.io/es/comparar-prestamos.html</loc>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://mihaly5.github.io/hitelajanlatok-osszehasonlitasa.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mihaly5.github.io/en/compare-loan-offers.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mihaly5.github.io/de/kreditangebote-vergleichen.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mihaly5.github.io/es/comparar-prestamos.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mihaly5.github.io/en/compare-loan-offers.html"/>
+  </url>
+</urlset>

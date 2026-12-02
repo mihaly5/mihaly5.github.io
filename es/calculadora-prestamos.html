@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de Préstamos e Hipotecas – Cuota mensual e intereses</title>
+    <meta name="description" content="Calculadora de préstamos e hipotecas con guía práctica: cómo calcula el banco tu cuota, TIN frente a TAE, tasa de esfuerzo y tipo fijo, variable o mixto.">
+    <link rel="stylesheet" href="../style.css">
+    <link rel="canonical" href="https://mihaly5.github.io/es/calculadora-prestamos.html">
+    <link rel="alternate" hreflang="hu" href="https://mihaly5.github.io/hitel.html">
+    <link rel="alternate" hreflang="en" href="https://mihaly5.github.io/en/loan-calculator.html">
+    <link rel="alternate" hreflang="de" href="https://mihaly5.github.io/de/kreditrechner.html">
+    <link rel="alternate" hreflang="es" href="https://mihaly5.github.io/es/calculadora-prestamos.html">
+    <link rel="alternate" hreflang="x-default" href="https://mihaly5.github.io/en/loan-calculator.html">
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+    <nav>
+        <ul>
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="interes-compuesto.html">Interés compuesto</a></li>
+            <li><a href="calculadora-prestamos.html" class="active">Préstamos</a></li>
+            <li><a href="black-scholes.html">Black-Scholes</a></li>
+        </ul>
+        <div class="lang-switch"><a href="../hitel.html" hreflang="hu" lang="hu" title="Magyar">HU</a> <a href="../en/loan-calculator.html" hreflang="en" lang="en" title="English">EN</a> <a href="../de/kreditrechner.html" hreflang="de" lang="de" title="Deutsch">DE</a> <a href="calculadora-prestamos.html" hreflang="es" lang="es" title="Español" class="current" aria-current="page">ES</a></div>
+    </nav>
+
+    <div class="container">
+        <h1>Calculadora de Préstamos</h1>
+        <p class="subtitle">¿Cuánto pagarás cada mes? Calcúlalo con exactitud.</p>
+
+        <label for="currency">Moneda:</label>
+        <select id="currency">
+            <option value="EUR">€ (EUR)</option>
+            <option value="USD">$ (USD)</option>
+            <option value="GBP">£ (GBP)</option>
+            <option value="HUF">Ft (HUF)</option>
+        </select>
+
+        <label for="loan-amount">Importe del préstamo (<span class="cur">€</span>):</label>
+        <input type="text" inputmode="numeric" id="loan-amount" placeholder="p. ej. 200 000" oninput="formatNumberInput(this)">
+
+        <label for="interest-rate">Tipo de interés nominal anual – TIN (%):</label>
+        <input type="number" id="interest-rate" placeholder="p. ej. 3,5" min="0" step="any">
+
+        <label for="loan-years">Plazo (años):</label>
+        <input type="number" id="loan-years" placeholder="p. ej. 25" min="0.1" step="any">
+
+        <button class="calc-btn" onclick="calculateLoan()">Calcular cuota</button>
+
+        <div class="result" id="loan-result" style="display:none;"></div>
+    </div>
+
+    <div class="container seo-content">
+        <h2>Guía práctica para devolver un préstamo</h2>
+
+        <p>Pedir un préstamo es una de las decisiones financieras más importantes. Ya sea una hipoteca, un préstamo personal o la financiación de un coche, las matemáticas son las mismas. Esta calculadora y la guía siguiente te ayudarán a entender las ofertas de los bancos.</p>
+
+        <h3>1. Cómo funciona el sistema de amortización francés</h3>
+        <p>La mayoría de las hipotecas y préstamos personales en España usan el sistema francés: una cuota mensual constante durante todo el plazo, formada por intereses y amortización de capital. Esto facilita la planificación, pero tiene una consecuencia importante:</p>
+        <ul>
+            <li><strong>Al principio del plazo:</strong> Gran parte de la cuota son <em>intereses</em>, y solo el resto reduce la deuda. En una hipoteca de 200.000 € a 25 años al 3,5 %, la cuota es de unos 1.001 € y el 58 % de la primera cuota son intereses.</li>
+            <li><strong>Al final del plazo:</strong> Ocurre lo contrario y casi todo lo que pagas es capital.</li>
+        </ul>
+        <p>Por eso la deuda baja más despacio de lo que muchos esperan: en el ejemplo, tras 5 años habrás pagado algo más de 60.000 €, pero aún deberás unos 172.600 €.</p>
+
+        <h3>2. TIN frente a TAE: ¿cuál hay que mirar?</h3>
+        <p>La publicidad suele destacar el TIN en grande y la TAE en letra pequeña. ¿Qué diferencia hay?</p>
+        <ul>
+            <li><strong>TIN (tipo de interés nominal):</strong> El precio del dinero prestado. Es el tipo que usa esta calculadora para obtener la cuota.</li>
+            <li><strong>TAE (tasa anual equivalente):</strong> El coste anual real. Incluye además las comisiones y otros gastos obligatorios (por ejemplo, la comisión de apertura) y tiene en cuenta la frecuencia de los pagos. Por eso, incluso sin gastos extra, con cuotas mensuales es algo mayor que el TIN: un 3,5 % TIN equivale aproximadamente a un 3,56 % TAE.</li>
+        </ul>
+        <p><strong>Regla:</strong> para comparar préstamos, mira SIEMPRE la TAE, porque incluye los costes que el TIN no muestra. Fíjate también en las bonificaciones: un TIN más bajo a cambio de domiciliar la nómina o contratar seguros puede salir más caro si sumas lo que cuestan esos productos.</p>
+
+        <h3>3. ¿Cuánto me puedo permitir? La tasa de esfuerzo</h3>
+        <p>Antes de concederte un préstamo, el banco calcula tu <strong>tasa de esfuerzo</strong>: el porcentaje de tus ingresos netos que dedicarás a pagar deudas, incluida la nueva cuota.</p>
+        <p>Como regla general, se recomienda que la tasa de esfuerzo no supere el <strong>30–35 % de los ingresos netos</strong>, para que te quede margen para ahorrar y afrontar imprevistos.</p>
+
+        <h3>4. Tipo fijo, variable o mixto</h3>
+        <p>Además del plazo, el tipo de interés es la decisión más importante:</p>
+        <ul>
+            <li><strong>Tipo variable:</strong> Se calcula como Euríbor + un diferencial y se revisa periódicamente (normalmente cada 6 o 12 meses). Suele ser más barato al principio, pero es arriesgado: si sube el Euríbor, sube tu cuota.</li>
+            <li><strong>Tipo fijo:</strong> Puede ser algo más caro al principio, pero te da seguridad: sabes exactamente cuánto pagarás durante toda la vida del préstamo, pase lo que pase en la economía.</li>
+            <li><strong>Tipo mixto:</strong> Fijo durante los primeros años (por ejemplo, 5 o 10) y variable después. Combina parte de la seguridad del fijo con el riesgo del variable en la segunda fase.</li>
+        </ul>
+
+        <h3>La fórmula de la calculadora</h3>
+        <div class="formula">
+            \[ PMT = P \cdot \frac{r(1+r)^n}{(1+r)^n - 1} \]
+        </div>
+        <p>Donde <em>PMT</em> es la cuota mensual, <em>P</em> el importe prestado, <em>r</em> el tipo de interés mensual (TIN anual / 12) y <em>n</em> el número de meses.</p>
+    
+        <h3>5. Tipo nominal vs. efectivo y la trampa de la capitalización discreta</h3>
+        <p>Los bancos suelen anunciar el <strong>tipo de interés nominal anual (TIN)</strong> \(r_{\text{nom}}\) y dividirlo entre 12 para obtener el tipo mensual \(r = r_{\text{nom}} / 12\). Al capitalizarse mensualmente, el <strong>tipo efectivo anual (EAR / TAE financiera)</strong> es siempre superior al nominal:</p>
+        <div class="formula">
+            \[ \text{EAR} = \left(1 + \frac{r_{\text{nom}}}{12}\right)^{12} - 1 \]
+        </div>
+        <p>Por ejemplo, un 7,00 % nominal mensual equivale a un <strong>7,23 % efectivo anual</strong>. En hipotecas a largo plazo también importa la base de cálculo: si el banco aplica actual/360 (365 días de interés sobre un año de 360) en lugar de 30/360, los intereses de una hipoteca de 200.000 € a 25 años al 3,5 % aumentan en unos 1.600 €.</p>
+        <p>El <strong>capital pendiente exacto</strong> tras \(k\) cuotas mensuales puede obtenerse analíticamente:</p>
+        <div class="formula">
+            \[ B_k = P \cdot \frac{(1+r)^n - (1+r)^k}{(1+r)^n - 1} \]
+        </div>
+        <p>Dado que \((1+r)^k\) crece lentamente al principio, amortizar capital anticipadamente en los primeros años ahorra muchos más intereses que aportar la misma cantidad al final del plazo.</p>
+
+
+        <div class="related-box">
+            <h3>Guías relacionadas</h3>
+            <ul>
+                <li><a href="amortizacion-anticipada.html">Amortización anticipada: ¿reducir plazo o reducir cuota?</a></li>
+                <li><a href="comparar-prestamos.html">Cómo comparar ofertas de préstamo: TIN, TAE, comisiones y bonificaciones</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2025–2026 Todos los derechos reservados. | <a href="index.html">Inicio</a> | <a href="acerca-de.html">Acerca de</a> | <a href="privacidad.html">Privacidad</a></p>
+        <p style="font-size:0.8em;">Los cálculos son orientativos, con fines educativos e informativos, y no constituyen asesoramiento financiero.</p>
+    </footer>
+
+    <script>
+        window.PAGE_CONFIG = {"locale": "es-ES", "currency": "EUR", "t": {"errAmount": "Introduce el importe del préstamo.", "errRate": "Introduce un tipo de interés válido (0 o un número positivo).", "errYears": "El plazo debe ser mayor que 0 años.", "monthly": "Cuota mensual", "total": "Total a devolver", "interest": "De ello, intereses", "schedule": "Cuadro de amortización (anual)", "colYear": "Año", "colPaid": "Pagos", "colInterest": "Intereses", "colPrincipal": "Amortización", "colBalance": "Capital pendiente", "colTotal": "Total"}};
+    </script>
+    <script src="../js/calculators.js"></script>
+
+</body>
+</html>
